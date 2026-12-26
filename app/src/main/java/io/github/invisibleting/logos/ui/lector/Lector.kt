@@ -167,8 +167,14 @@ fun Lector() {
     }
 
     // Al abrir desde una búsqueda, nota o diccionario: ir al versículo y resaltarlo un momento.
-    LaunchedEffect(versiculos) {
+    // Si hay una segunda versión, se espera a que cargue: su texto cambia el alto de la lista.
+    val segundaLista = segunda == null || segundos != null
+    var colocado by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+    LaunchedEffect(versiculos, segundaLista) {
         val vs = versiculos ?: return@LaunchedEffect
+        if (!segundaLista) return@LaunchedEffect
+        val cambioCapitulo = colocado != (libroN to cap)
+        colocado = libroN to cap
         val d = Nav.destacado
         if (d != null && d.libro == libroN && d.capitulo == cap) {
             val i = vs.indexOfFirst { it.numero == d.desde }
@@ -179,7 +185,7 @@ fun Lector() {
                 delay(2600)
                 resaltado = null
             } else Nav.destacado = null
-        } else {
+        } else if (cambioCapitulo) {
             lista.scrollToItem(0)
         }
     }

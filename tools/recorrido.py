@@ -138,10 +138,10 @@ if os.path.exists("/tmp/prueba.json"):
         time.sleep(1)
     tocar("Importar versión (JSON)", espera=4)
     foto("15_selector")
-    if not buscar("prueba.json", False) and buscar("Show roots"):
+    if not buscar("prueba.json") and buscar("Show roots"):
         tocar("Show roots", espera=2)
         tocar("Downloads", espera=3)
-    tocar("prueba.json", False, espera=3)
+    tocar("prueba.json", espera=3)
     for _ in range(30):
         if buscar("Importar versión"):
             break
