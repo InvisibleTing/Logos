@@ -52,7 +52,7 @@ jobs:
             echo "si=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Preparar la Biblia RV1909 (dominio público)
+      - name: Preparar las Biblias
         run: python3 tools/preparar_biblia.py
 
       - name: Preparar el diccionario

@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """
-Prepara la base de datos de la Reina-Valera 1909 (dominio público) que va dentro del APK.
+Prepara la base de datos con las Biblias que van dentro del APK. Todas se pueden redistribuir:
+dominio público o Creative Commons (ver licencias/BIBLIAS.md).
 
-Descarga el texto del proyecto abierto scrollmapper/bible_databases y crea
-app/src/main/assets/biblia_rv1909.db con la tabla:
+Crea app/src/main/assets/biblias.db con dos tablas:
 
-    versiculos(libro, capitulo, versiculo, texto, plano)
+    versiones(orden, codigo, nombre, licencia, credito)
+    versiculos(version, libro, capitulo, versiculo, texto, plano)
 
 «plano» es el texto en minúsculas y sin acentos, para buscar sin importar tildes.
-GitHub Actions lo ejecuta antes de compilar (ver .github/workflows/publicar.yml).
-Uso local:  python3 tools/preparar_biblia.py   (o con un JSON ya descargado como argumento)
+GitHub Actions lo ejecuta antes de compilar. Uso local:  python3 tools/preparar_biblia.py
+Con --solo-rv1909 [archivo.json] prepara solo la Reina-Valera 1909 (para probar sin eBible.org).
 """
+import io
 import json
 import os
 import re
@@ -18,19 +20,34 @@ import sqlite3
 import sys
 import unicodedata
 import urllib.request
+import zipfile
 
 from numeracion import corregir
 
 # Versión fija del archivo de origen, para que cada compilación use exactamente el mismo texto.
 URL = "https://raw.githubusercontent.com/scrollmapper/bible_databases/59b18c5af5845728c275d5b7178ad0d024172b1f/formats/json/SpaRV.json"
+URL_EBIBLE = "https://ebible.org/Scriptures/{}_vpl.zip"
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-DESTINO = os.path.join(RAIZ, "app", "src", "main", "assets", "biblia_rv1909.db")
+DESTINO = os.path.join(RAIZ, "app", "src", "main", "assets", "biblias.db")
 
-# Capítulos de cada libro (canon de 66), para comprobar que el texto llegó completo.
-CAPITULOS = [50, 40, 27, 36, 34, 24, 21, 4, 31, 24, 22, 25, 29, 36, 10, 13, 10, 42, 150, 31, 12, 8,
-             66, 52, 5, 48, 12, 14, 3, 9, 1, 4, 7, 3, 3, 3, 2, 14, 4,
-             28, 16, 24, 21, 28, 16, 16, 13, 6, 6, 4, 4, 5, 3, 6, 4, 3, 1, 13, 5, 5, 3, 5, 1, 1, 1, 22]
+# código, nombre, id en eBible.org, licencia, crédito que pide la licencia
+EBIBLE = [
+    ("VBL", "Versión Biblia Libre", "spavbl", "CC BY-SA 4.0",
+     "© 2018-2025 Jonathan Gallagher y Shelly Barrios de Avila. Fuente: eBible.org/spavbl"),
+    ("BES", "La Biblia en Español Sencillo", "spabes", "CC BY 4.0",
+     "© 2018, 2019 AudioBiblia.org / Irma Flores. Fuente: eBible.org/spabes"),
+    ("PDT", "Palabra de Dios para ti", "spapddpt", "CC BY-SA 4.0",
+     "© 2020 Asociación Bíblica Latinoamericana. Fuente: eBible.org/spapddpt"),
+    ("BLM", "Biblia Libre para el Mundo (borrador)", "spablm", "Dominio público",
+     "David Williams y Michael Paul Johnson. Borrador en revisión. Fuente: eBible.org/spablm"),
+]
 
+# Códigos de libro en los archivos VPL (admite las variantes de USFM y de BibleWorks).
+CODIGOS = [c.split("/") for c in (
+    "GEN EXO LEV NUM DEU JOS JDG/JUD RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG/SOL/SON "
+    "ISA JER LAM EZK/EZE DAN HOS JOL/JOE AMO OBA JON MIC NAM/NAH HAB ZEP HAG ZEC MAL "
+    "MAT MRK/MAR LUK JHN/JOH ACT ROM 1CO 2CO GAL EPH PHP/PHI COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS/JAM "
+    "1PE 2PE 1JN/1JO 2JN/2JO 3JN/3JO JUD/JDE REV").split()]
 
 def plano(s: str) -> str:
     s = unicodedata.normalize("NFD", s.lower())
@@ -44,68 +61,109 @@ def limpiar(s: str) -> str:
     return s.strip()
 
 
-def cargar() -> dict:
-    if len(sys.argv) > 1:
-        with open(sys.argv[1], encoding="utf-8-sig") as f:
-            return json.load(f)
-    print(f"Descargando {URL}")
-    req = urllib.request.Request(URL, headers={"User-Agent": "Logos-build"})
+def bajar(url: str) -> bytes:
+    print(f"Descargando {url}")
+    req = urllib.request.Request(url, headers={"User-Agent": "Logos-build"})
     with urllib.request.urlopen(req, timeout=120) as r:
-        return json.loads(r.read().decode("utf-8-sig"))
+        return r.read()
+
+
+def leer_rv1909(archivo: str = "") -> dict:
+    crudo = open(archivo, "rb").read() if archivo else bajar(URL)
+    libros = json.loads(crudo.decode("utf-8-sig"))["books"]
+    if len(libros) != 66:
+        raise SystemExit(f"Se esperaban 66 libros y llegaron {len(libros)}")
+    biblia = {}
+    for i, libro in enumerate(libros, start=1):
+        for cap in libro["chapters"]:
+            for ver in cap["verses"]:
+                biblia[(i, int(cap["chapter"]), int(ver["verse"]))] = limpiar(str(ver["text"]))
+    return corregir(biblia)
+
+
+def numero_libro(codigo: str, visto_nt: bool):
+    """JUD es Jueces en unos archivos y Judas en otros: se decide según si ya empezó el Nuevo Testamento."""
+    candidatos = [i for i, cs in enumerate(CODIGOS, start=1) if codigo in cs]
+    if len(candidatos) > 1:
+        return candidatos[1] if visto_nt else candidatos[0]
+    return candidatos[0] if candidatos else None
+
+
+def leer_ebible(ident: str) -> dict:
+    z = zipfile.ZipFile(io.BytesIO(bajar(URL_EBIBLE.format(ident))))
+    nombre = next((n for n in z.namelist() if n.endswith("_vpl.txt")), None)
+    if nombre is None:
+        raise SystemExit(f"{ident}: no hay archivo _vpl.txt en {z.namelist()}")
+    biblia, ajenos, nt = {}, set(), False
+    for linea in z.read(nombre).decode("utf-8-sig").splitlines():
+        m = re.match(r"^(\w{3})\s+(\d+):(\d+)\S*\s*(.*)$", linea)
+        if not m:
+            if linea.strip() and not linea.startswith("#"):
+                print(f"  {ident}: línea sin cita: {linea[:80]!r}")
+            continue
+        n = numero_libro(m[1].upper(), nt)
+        if n is None:
+            ajenos.add(m[1])  # libros fuera del canon de 66
+            continue
+        nt = nt or n >= 40
+        texto = limpiar(m[4])
+        k = (n, int(m[2]), int(m[3]))
+        if texto:
+            biblia[k] = f"{biblia[k]} {texto}" if k in biblia else texto
+    if ajenos:
+        print(f"  {ident}: libros fuera del canon de 66, no incluidos: {sorted(ajenos)}")
+    return biblia
+
+
+def revisar(codigo: str, biblia: dict, base: dict) -> None:
+    """Compara contra la RV1909: cada capítulo debe estar y casi todos los versículos también."""
+    faltan = [k for k in base if k not in biblia]
+    sobran = [k for k in biblia if k not in base]
+    caps = {k[:2] for k in base} - {k[:2] for k in biblia}
+    raros = [(k, t[-60:]) for k, t in biblia.items() if re.search(r"[<>{}\\|\[\]*#_\ufffd]", t)]
+    print(f"  {codigo}: {len(biblia)} versículos; faltan {len(faltan)}: {faltan[:60]}")
+    print(f"  {codigo}: de más {len(sobran)}: {sobran[:20]}; con signos raros {len(raros)}: {raros[:12]}")
+    if caps or len(faltan) > 80 or len(sobran) > 20:
+        raise SystemExit(f"{codigo}: el texto parece incompleto o con otra numeración (capítulos que faltan: {sorted(caps)[:20]})")
 
 
 def main() -> None:
-    datos = cargar()
-    libros = datos["books"]
-    if len(libros) != 66:
-        raise SystemExit(f"Se esperaban 66 libros y llegaron {len(libros)}")
-
-    biblia = {}
-    avisos = []
-    for i, libro in enumerate(libros, start=1):
-        caps = libro["chapters"]
-        if len(caps) != CAPITULOS[i - 1]:
-            avisos.append(f"{libro.get('name')}: {len(caps)} capítulos (se esperaban {CAPITULOS[i - 1]})")
-        for c_idx, cap in enumerate(caps, start=1):
-            n_cap = int(cap.get("chapter", c_idx)) if isinstance(cap, dict) else c_idx
-            versos = cap["verses"] if isinstance(cap, dict) else cap
-            for v_idx, ver in enumerate(versos, start=1):
-                if isinstance(ver, dict):
-                    n_ver = int(ver.get("verse", v_idx))
-                    texto = limpiar(str(ver.get("text", "")))
-                else:
-                    n_ver, texto = v_idx, limpiar(str(ver))
-                biblia[(i, n_cap, n_ver)] = texto
-
-    biblia = corregir(biblia)
-    filas = [(*k, t, plano(t)) for k, t in sorted(biblia.items())]
-    for a in avisos:
-        print("Aviso:", a)
+    args = sys.argv[1:]
+    solo = "--solo-rv1909" in args
+    archivo = next((a for a in args if not a.startswith("--")), "")
+    base = leer_rv1909(archivo)
+    versiones = [("RV1909", "Reina-Valera 1909", "Dominio público", "Fuente: scrollmapper/bible_databases", base)]
+    if not solo:
+        for codigo, nombre, ident, licencia, credito in EBIBLE:
+            biblia = leer_ebible(ident)
+            revisar(codigo, biblia, base)
+            versiones.append((codigo, nombre, licencia, credito, biblia))
 
     os.makedirs(os.path.dirname(DESTINO), exist_ok=True)
     if os.path.exists(DESTINO):
         os.remove(DESTINO)
     db = sqlite3.connect(DESTINO)
     db.execute("PRAGMA page_size = 4096")
+    db.execute("CREATE TABLE versiones (orden INTEGER PRIMARY KEY, codigo TEXT NOT NULL, nombre TEXT NOT NULL, "
+               "licencia TEXT NOT NULL, credito TEXT NOT NULL)")
     db.execute(
-        "CREATE TABLE versiculos (libro INTEGER NOT NULL, capitulo INTEGER NOT NULL, "
+        "CREATE TABLE versiculos (version TEXT NOT NULL, libro INTEGER NOT NULL, capitulo INTEGER NOT NULL, "
         "versiculo INTEGER NOT NULL, texto TEXT NOT NULL, plano TEXT NOT NULL, "
-        "PRIMARY KEY (libro, capitulo, versiculo))"
+        "PRIMARY KEY (version, libro, capitulo, versiculo)) WITHOUT ROWID"
     )
-    db.executemany("INSERT OR REPLACE INTO versiculos VALUES (?, ?, ?, ?, ?)", filas)
-    db.execute("CREATE TABLE info (clave TEXT PRIMARY KEY, valor TEXT)")
-    db.executemany("INSERT INTO info VALUES (?, ?)", [
-        ("nombre", "Reina-Valera 1909"),
-        ("licencia", "Dominio público"),
-        ("fuente", URL),
-    ])
+    for i, (codigo, nombre, licencia, credito, biblia) in enumerate(versiones):
+        db.execute("INSERT INTO versiones VALUES (?, ?, ?, ?, ?)", (i, codigo, nombre, licencia, credito))
+        db.executemany("INSERT INTO versiculos VALUES (?, ?, ?, ?, ?, ?)",
+                       [(codigo, *k, t, plano(t)) for k, t in sorted(biblia.items())])
     # Android abre la base con este esquema; android_metadata evita que intente crearla.
     db.execute("CREATE TABLE android_metadata (locale TEXT)")
     db.execute("INSERT INTO android_metadata VALUES ('es_ES')")
     db.commit()
     db.execute("VACUUM")
     db.close()
-    print(f"Listo: {len(filas)} versículos → {DESTINO} ({os.path.getsize(DESTINO) // 1024} KB)")
+    for codigo, nombre, _, _, biblia in versiones:
+        print(f"Listo: {codigo} · {nombre}: {len(biblia)} versículos")
+    print(f"Listo: {DESTINO} ({os.path.getsize(DESTINO) // 1024} KB)")
 
 
 if __name__ == "__main__":
