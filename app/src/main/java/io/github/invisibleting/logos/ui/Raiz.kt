@@ -56,6 +56,7 @@ fun Raiz() {
         withContext(Dispatchers.IO) {
             LogosApp.biblia.abrir(BuildConfig.VERSION_CODE.toLong())
             Prefs.version = LogosApp.biblia.versionValida(Prefs.version)
+            if (Prefs.comparar.isNotEmpty() && LogosApp.biblia.versionValida(Prefs.comparar) != Prefs.comparar) Prefs.comparar = ""
             LogosApp.diccionario.todos() // deja el diccionario listo en memoria
         }
         lista = true

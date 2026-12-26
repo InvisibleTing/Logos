@@ -20,6 +20,7 @@ object Prefs {
         interlineado = sp.getFloat("interlineado", 1.55f)
         letraSerif = sp.getBoolean("letra_serif", true)
         version = sp.getString("version", VERSION_BASE) ?: VERSION_BASE
+        comparar = sp.getString("comparar", "") ?: ""
         libro = sp.getInt("libro", 43)
         capitulo = sp.getInt("capitulo", 1)
         intro = sp.getBoolean("intro", true)
@@ -63,6 +64,12 @@ object Prefs {
     var version: String
         get() = _version.value
         set(v) { _version.value = v; sp.edit().putString("version", v).apply() }
+
+    /** Segunda versión que se muestra debajo de cada versículo; vacío si no se compara. */
+    private val _comparar = mutableStateOf("")
+    var comparar: String
+        get() = _comparar.value
+        set(v) { _comparar.value = v; sp.edit().putString("comparar", v).apply() }
 
     private var _libro by mutableIntStateOf(43)
     var libro: Int

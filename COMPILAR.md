@@ -12,7 +12,7 @@ Archivo: `.github/workflows/publicar.yml`. Se ejecuta:
 
 Pasos:
 
-1. Descarga la Reina-Valera 1909 y crea `app/src/main/assets/biblia_rv1909.db` (`tools/preparar_biblia.py`).
+1. Descarga las cinco Biblias, comprueba que estén completas y crea `app/src/main/assets/biblias.db` (`tools/preparar_biblia.py`).
 2. Genera `app/src/main/assets/diccionario.json` (`tools/diccionario_fuente.py`).
 3. Firma y compila el APK.
 4. Si la versión de `app/build.gradle.kts` **no** tiene Release, publica **vX.Y.Z** con el APK y las notas de `novedades/vX.Y.Z.md`. Si ya existe, solo compila y deja el APK en «Artifacts».

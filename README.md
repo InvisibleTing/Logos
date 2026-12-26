@@ -6,12 +6,13 @@
 
 ## Qué trae
 
-- 📖 **Reina-Valera 1909 completa** dentro de la app (dominio público). Funciona sin conexión.
+- 📖 **Cinco versiones completas** dentro de la app: Reina-Valera 1909, Versión Biblia Libre, Español Sencillo, Palabra de Dios para ti y Biblia Libre para el Mundo. Funcionan sin conexión.
+- 🔀 **Comparar versiones:** una segunda versión debajo de cada versículo, o un pasaje en todas a la vez.
 - 🔎 **Búsqueda** sin importar acentos, frases exactas entre comillas y citas directas («Ro 8:28»).
 - 📚 **Diccionario bíblico** con personajes, lugares, conceptos y costumbres, enlazado a los versículos.
 - 🖍️ **Subrayados en cinco colores, notas y favoritos**, reunidos en «Mis notas».
 - ☀️ **Versículo del día** para compartir como texto o como imagen.
-- 📥 **Importar versiones** (RVR1960, LBLA, NVI…) desde un archivo JSON propio. Se guardan solo en tu teléfono.
+- 📥 **Importar otras versiones** desde un archivo JSON que tengas derecho a usar. Se guardan solo en tu teléfono.
 - 🎨 Tema claro y oscuro, seis paletas, tamaño de letra y letra serif para leer.
 - 🔄 Avisa y se actualiza sola cuando hay una versión nueva en Releases.
 
@@ -22,7 +23,8 @@ Ve a [Releases](https://github.com/InvisibleTing/Logos/releases) y descarga `Log
 ## Sobre los textos
 
 - **Reina-Valera 1909:** dominio público. Se descarga al compilar desde [scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases) y se pasa a la numeración de versículos más usada hoy (31,102), sin cambiar las palabras (`tools/numeracion.py`).
-- **RVR1960, LBLA y NVI** tienen derechos de autor (Sociedades Bíblicas Unidas, The Lockman Foundation y Biblica). Por eso no vienen en la app: cada quien puede importar un archivo propio.
+- **Las otras cuatro versiones** se descargan al compilar desde [eBible.org](https://ebible.org). Licencias y créditos en [`licencias/BIBLIAS.md`](licencias/BIBLIAS.md).
+- **RVR1960, LBLA y NVI** tienen derechos de autor (Sociedades Bíblicas Unidas, The Lockman Foundation y Biblica) y no vienen en la app.
 - **Diccionario:** texto original escrito para Logos (`tools/diccionario_fuente.py`), bajo la misma licencia MIT.
 
 ### Formatos para importar una versión
@@ -45,4 +47,4 @@ Ve a [Releases](https://github.com/InvisibleTing/Logos/releases) y descarga `Log
 
 ## Licencia
 
-MIT. Fuentes Crimson Pro y Lora bajo licencia OFL (ver `licencias/`).
+El código es MIT. Cada Biblia conserva su propia licencia (ver `licencias/BIBLIAS.md`). Fuentes Crimson Pro y Lora bajo licencia OFL (ver `licencias/`).

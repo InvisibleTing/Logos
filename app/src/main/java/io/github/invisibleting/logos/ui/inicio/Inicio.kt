@@ -75,6 +75,7 @@ fun Inicio() {
     val version = Prefs.version
     val texto by produceState("", version, ref) {
         value = withContext(Dispatchers.IO) { LogosApp.biblia.texto(version, ref) }
+        if (value.isBlank()) value = withContext(Dispatchers.IO) { LogosApp.biblia.texto(Prefs.VERSION_BASE, ref) }
     }
     val nombreVersion by produceState(version, version) {
         value = withContext(Dispatchers.IO) { LogosApp.biblia.nombreVersion(version) }

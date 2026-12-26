@@ -35,8 +35,10 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.StickyNote2
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.outlined.Compare
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.FormatColorReset
@@ -123,7 +125,15 @@ fun Lector() {
     val marcas by produceState(emptyMap<Int, Marca>(), libroN, cap, cambios) {
         value = withContext(Dispatchers.IO) { LogosApp.usuario.marcasDe(libroN, cap) }
     }
-    val versiones by produceState(emptyList<Version>()) {
+    val segunda = Prefs.comparar.takeIf { it.isNotEmpty() && it != version }
+    val segundos by produceState<Map<Int, String>?>(null, segunda, libroN, cap) {
+        value = null
+        value = segunda?.let { s ->
+            withContext(Dispatchers.IO) { LogosApp.biblia.capitulo(s, libroN, cap).associate { it.numero to it.texto } }
+        }
+    }
+    // Se vuelve a leer al cerrar Ajustes, por si se importó o borró una versión.
+    val versiones by produceState(emptyList<Version>(), Nav.ajustes) {
         value = withContext(Dispatchers.IO) { LogosApp.biblia.versiones() }
     }
 
@@ -133,6 +143,7 @@ fun Lector() {
     var menuTexto by remember { mutableStateOf(false) }
     var editarNota by remember { mutableStateOf<Int?>(null) }
     var verDiccionario by remember { mutableStateOf<List<Termino>?>(null) }
+    var comparando by remember { mutableStateOf<List<Int>?>(null) }
     var resaltado by remember { mutableStateOf<Int?>(null) }
     val lista = rememberLazyListState()
 
@@ -191,13 +202,29 @@ fun Lector() {
                 navigationIcon = {
                     Box {
                         TextButton(onClick = { menuVersion = true }) {
-                            Text(version, fontWeight = FontWeight.Bold)
+                            Text(if (segunda == null) version else "$version + $segunda", fontWeight = FontWeight.Bold, maxLines = 1)
                         }
                         DropdownMenu(expanded = menuVersion, onDismissRequest = { menuVersion = false }) {
+                            TituloMenu("Leer en")
                             versiones.forEach { v ->
                                 DropdownMenuItem(
                                     text = { Text("${v.codigo} · ${v.nombre}") },
+                                    trailingIcon = { if (v.codigo == version) Icon(Icons.Filled.Check, "En uso") },
                                     onClick = { Prefs.version = v.codigo; menuVersion = false },
+                                )
+                            }
+                            HorizontalDivider()
+                            TituloMenu("Mostrar también debajo")
+                            DropdownMenuItem(
+                                text = { Text("Ninguna") },
+                                trailingIcon = { if (segunda == null) Icon(Icons.Filled.Check, "En uso") },
+                                onClick = { Prefs.comparar = ""; menuVersion = false },
+                            )
+                            versiones.filter { it.codigo != version }.forEach { v ->
+                                DropdownMenuItem(
+                                    text = { Text("${v.codigo} · ${v.nombre}") },
+                                    trailingIcon = { if (v.codigo == segunda) Icon(Icons.Filled.Check, "En uso") },
+                                    onClick = { Prefs.comparar = v.codigo; menuVersion = false },
                                 )
                             }
                             HorizontalDivider()
@@ -261,6 +288,9 @@ fun Lector() {
                         FilaVersiculo(
                             v = v,
                             marca = marcas[v.numero],
+                            segundo = segundos?.let { m ->
+                                "$segunda  " + (m[v.numero] ?: "(Esta versión lo omite o lo une con otro versículo.)")
+                            },
                             seleccionado = v.numero in seleccion,
                             resaltado = resaltado == v.numero,
                             oscuro = oscuro,
@@ -312,6 +342,7 @@ fun Lector() {
                 alCopiar = { Compartir.copiar(context, "“$cuerpo”\n— $etiqueta ($version)"); seleccion.clear() },
                 alCompartir = { Compartir.texto(context, "“$cuerpo”\n— $etiqueta ($version)"); seleccion.clear() },
                 alImagen = { Compartir.imagen(context, cuerpo, etiqueta, version); seleccion.clear() },
+                alComparar = { comparando = elegidos },
                 alDiccionario = { verDiccionario = LogosApp.diccionario.terminosEn(textoSel.joinToString(" ") { it.texto }) },
                 alCerrar = { seleccion.clear() },
             )
@@ -331,6 +362,10 @@ fun Lector() {
             alGuardar = { t -> LogosApp.usuario.nota(libroN, cap, n, t); editarNota = null; seleccion.clear() },
             alCerrar = { editarNota = null },
         )
+    }
+
+    comparando?.let { nums ->
+        DialogoComparar(libroN, cap, nums, alCerrar = { comparando = null; seleccion.clear() })
     }
 
     verDiccionario?.let { terminos ->
@@ -360,6 +395,46 @@ fun Lector() {
 }
 
 @Composable
+private fun TituloMenu(texto: String) {
+    Text(
+        texto, style = MaterialTheme.typography.labelMedium, color = Oro,
+        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+    )
+}
+
+/** Los versículos elegidos en todas las versiones, una debajo de otra. */
+@Composable
+private fun DialogoComparar(libro: Int, capitulo: Int, versiculos: List<Int>, alCerrar: () -> Unit) {
+    val textos by produceState<List<Pair<Version, List<Versiculo>>>>(emptyList(), libro, capitulo, versiculos) {
+        value = withContext(Dispatchers.IO) { LogosApp.biblia.comparar(libro, capitulo, versiculos) }
+    }
+    val cita = "${Libros.porNumero(libro)?.nombre ?: ""} $capitulo:${versiculos.joinToString(",")}"
+    AlertDialog(
+        onDismissRequest = alCerrar,
+        title = { Text(cita) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                textos.forEach { (v, vs) ->
+                    Column {
+                        Text("${v.codigo} · ${v.nombre}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                        Text(
+                            when (vs.size) {
+                                0 -> "Esta versión lo omite o lo une con otro versículo."
+                                1 -> vs[0].texto
+                                else -> vs.joinToString(" ") { "${it.numero} ${it.texto}" }
+                            },
+                            fontFamily = SerifLectura, fontSize = 16.sp, lineHeight = 24.sp,
+                            color = if (vs.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = alCerrar) { Text("Cerrar") } },
+    )
+}
+
+@Composable
 private fun Mensaje(texto: String) {
     Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
         Text(texto, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -370,6 +445,7 @@ private fun Mensaje(texto: String) {
 private fun FilaVersiculo(
     v: Versiculo,
     marca: Marca?,
+    segundo: String?,
     seleccionado: Boolean,
     resaltado: Boolean,
     oscuro: Boolean,
@@ -402,14 +478,23 @@ private fun FilaVersiculo(
             .clickable(onClick = onClick)
             .padding(horizontal = 6.dp, vertical = 3.dp),
     ) {
-        Text(
-            texto,
-            fontFamily = familia,
-            fontSize = tam.sp,
-            lineHeight = (tam * Prefs.interlineado).sp,
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.weight(1f),
-        )
+        Column(Modifier.weight(1f)) {
+            Text(
+                texto,
+                fontFamily = familia,
+                fontSize = tam.sp,
+                lineHeight = (tam * Prefs.interlineado).sp,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+            if (segundo != null) Text(
+                segundo,
+                fontFamily = familia,
+                fontSize = (tam * 0.86f).sp,
+                lineHeight = (tam * 0.86f * Prefs.interlineado).sp,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(start = 12.dp, top = 2.dp, bottom = 8.dp),
+            )
+        }
         if (marca != null && (marca.favorito || marca.nota.isNotBlank())) {
             Column(Modifier.padding(start = 4.dp, top = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 if (marca.favorito) Icon(Icons.Filled.Favorite, "Favorito", Modifier.size(16.dp), tint = Oro)
@@ -434,6 +519,7 @@ private fun BarraSeleccion(
     alCopiar: () -> Unit,
     alCompartir: () -> Unit,
     alImagen: () -> Unit,
+    alComparar: () -> Unit,
     alDiccionario: () -> Unit,
     alCerrar: () -> Unit,
 ) {
@@ -465,6 +551,7 @@ private fun BarraSeleccion(
             Row(Modifier.horizontalScroll(rememberScrollState())) {
                 Accion(if (favorito) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder, "Favorito", alFavorito)
                 Accion(Icons.AutoMirrored.Outlined.StickyNote2, "Nota", alNota)
+                Accion(Icons.Outlined.Compare, "Comparar", alComparar)
                 Accion(Icons.Outlined.ContentCopy, "Copiar", alCopiar)
                 Accion(Icons.Outlined.Share, "Compartir", alCompartir)
                 Accion(Icons.Outlined.Image, "Imagen", alImagen)

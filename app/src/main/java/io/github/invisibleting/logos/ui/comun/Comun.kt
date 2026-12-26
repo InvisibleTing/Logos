@@ -171,7 +171,7 @@ private data class PaginaGuia(val icono: ImageVector, val titulo: String, val te
 private val paginasGuia = listOf(
     PaginaGuia(
         Icons.AutoMirrored.Outlined.MenuBook, "Lee sin internet",
-        "La Biblia Reina-Valera 1909 viene dentro de la app. Toca el nombre del libro arriba para cambiar de libro y capítulo.",
+        "Vienen cinco versiones dentro de la app: cámbialas o compáralas con el botón de arriba a la izquierda. Toca el nombre del libro arriba para cambiar de libro y capítulo.",
     ),
     PaginaGuia(
         Icons.Outlined.TouchApp, "Toca un versículo",

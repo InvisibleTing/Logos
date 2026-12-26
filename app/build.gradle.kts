@@ -9,8 +9,8 @@ plugins {
 // Versión de la app: sube estos números en cada publicación.
 // El flujo «Publicar Logos» lee estos tres valores y crea el Release vX.Y.Z.
 val versionMajor = 0
-val versionMinor = 1
-val versionPatch = 1
+val versionMinor = 2
+val versionPatch = 0
 
 val keystoreProps = Properties().apply {
     val f = rootProject.file("keystore.properties")
@@ -63,10 +63,6 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
-    }
-    androidResources {
-        // La base de la Biblia ya viene comprimida por dentro; así se copia más rápido.
-        noCompress += "db"
     }
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"

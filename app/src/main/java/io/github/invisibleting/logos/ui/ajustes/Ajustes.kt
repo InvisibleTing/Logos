@@ -214,8 +214,9 @@ fun Ajustes(
                         headlineContent = { Text("${v.codigo} · ${v.nombre}") },
                         supportingContent = {
                             Text(
-                                (if (v.incluida) "Incluida · dominio público" else "Importada") +
-                                    " · ${conteos[v.codigo] ?: 0} versículos"
+                                (if (v.incluida) "Incluida · ${v.licencia}" else "Importada") +
+                                    " · ${conteos[v.codigo] ?: 0} versículos" +
+                                    (if (v.credito.isNotBlank()) "\n${v.credito}" else "")
                             )
                         },
                         leadingContent = {
@@ -238,8 +239,8 @@ fun Ajustes(
                     Text("Importar versión (JSON)")
                 }
                 Nota(
-                    "Puedes cargar la RVR1960, LBLA, NVI u otra versión desde un archivo JSON que tengas. " +
-                        "Se guarda solo en tu teléfono; esas versiones tienen derechos de autor y por eso no vienen en la app."
+                    "Puedes cargar otra versión desde un archivo JSON que tengas derecho a usar. " +
+                        "Se guarda solo en tu teléfono. La RVR1960, LBLA y NVI no vienen en la app porque requieren permiso de sus editoriales."
                 )
 
                 Seccion("Diccionario")
@@ -334,7 +335,7 @@ fun Ajustes(
                     }
                 }
                 Nota(
-                    "Gratis y de código abierto (licencia MIT). Texto bíblico: Reina-Valera 1909, dominio público. " +
+                    "Gratis y de código abierto (licencia MIT). Cada Biblia conserva su propia licencia, indicada arriba en «Versiones de la Biblia». " +
                         "Diccionario escrito para Logos. Fuentes Crimson Pro y Lora (licencia OFL)."
                 )
                 TextButton(
@@ -363,7 +364,7 @@ fun Ajustes(
         var codigo by remember(pen) {
             mutableStateOf(pen.sugerido.uppercase().filter { it.isLetterOrDigit() }.take(8).ifBlank { "MIA" })
         }
-        val repetido = codigo == Prefs.VERSION_BASE
+        val repetido = versiones.any { it.incluida && it.codigo == codigo }
         AlertDialog(
             onDismissRequest = { pendiente = null },
             title = { Text("Importar versión") },
@@ -377,7 +378,7 @@ fun Ajustes(
                         label = { Text("Abreviatura (ej. RVR1960)") },
                         singleLine = true,
                         isError = repetido,
-                        supportingText = { if (repetido) Text("Esa abreviatura es la de la versión incluida") },
+                        supportingText = { if (repetido) Text("Esa abreviatura ya la usa una versión incluida") },
                     )
                 }
             },
