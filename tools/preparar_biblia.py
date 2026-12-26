@@ -19,7 +19,10 @@ import sys
 import unicodedata
 import urllib.request
 
-URL = "https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/SpaRV.json"
+from numeracion import corregir
+
+# Versión fija del archivo de origen, para que cada compilación use exactamente el mismo texto.
+URL = "https://raw.githubusercontent.com/scrollmapper/bible_databases/59b18c5af5845728c275d5b7178ad0d024172b1f/formats/json/SpaRV.json"
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 DESTINO = os.path.join(RAIZ, "app", "src", "main", "assets", "biblia_rv1909.db")
 
@@ -57,7 +60,7 @@ def main() -> None:
     if len(libros) != 66:
         raise SystemExit(f"Se esperaban 66 libros y llegaron {len(libros)}")
 
-    filas = []
+    biblia = {}
     avisos = []
     for i, libro in enumerate(libros, start=1):
         caps = libro["chapters"]
@@ -72,11 +75,10 @@ def main() -> None:
                     texto = limpiar(str(ver.get("text", "")))
                 else:
                     n_ver, texto = v_idx, limpiar(str(ver))
-                if texto:
-                    filas.append((i, n_cap, n_ver, texto, plano(texto)))
+                biblia[(i, n_cap, n_ver)] = texto
 
-    if len(filas) < 30000:
-        raise SystemExit(f"Solo hay {len(filas)} versículos; el archivo parece incompleto")
+    biblia = corregir(biblia)
+    filas = [(*k, t, plano(t)) for k, t in sorted(biblia.items())]
     for a in avisos:
         print("Aviso:", a)
 

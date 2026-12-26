@@ -21,7 +21,7 @@ Ve a [Releases](https://github.com/InvisibleTing/Logos/releases) y descarga `Log
 
 ## Sobre los textos
 
-- **Reina-Valera 1909:** dominio público. Se descarga al compilar desde [scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases).
+- **Reina-Valera 1909:** dominio público. Se descarga al compilar desde [scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases) y se pasa a la numeración de versículos más usada hoy (31,102), sin cambiar las palabras (`tools/numeracion.py`).
 - **RVR1960, LBLA y NVI** tienen derechos de autor (Sociedades Bíblicas Unidas, The Lockman Foundation y Biblica). Por eso no vienen en la app: cada quien puede importar un archivo propio.
 - **Diccionario:** texto original escrito para Logos (`tools/diccionario_fuente.py`), bajo la misma licencia MIT.
 
