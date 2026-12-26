@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Logos · vista previa de la animación de entrada</title>
+<style>
+  html, body { margin: 0; background: #000; }
+  canvas { display: block; }
+  @font-face { font-family: "CrimsonLogos"; src: url("../app/src/main/res/font/crimson_bold.ttf"); }
+  @font-face { font-family: "LoraLogos"; src: url("../app/src/main/res/font/lora_regular.ttf"); }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Misma matemática que app/src/main/java/io/github/invisibleting/logos/ui/intro/Intro.kt
+const TOTAL = 3.9;
+const W = 540, H = 1170;
+const cv = document.getElementById('c');
+cv.width = W; cv.height = H;
+const g = cv.getContext('2d');
+
+const NIGHT_IN = [14, 30, 70], NIGHT_OUT = [3, 8, 26];
+const GOLD = [217, 179, 106], GOLD_L = [242, 221, 164], CREAM = [255, 244, 220], GOLD_D = [150, 112, 52];
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, Math.min(1, a))})`;
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => clamp01((t - a) / (b - a));
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const bell = (t, a, m, b) => (t < a || t > b) ? 0 : (t < m ? (t - a) / (m - a) : 1 - (t - m) / (b - m));
+
+class Lcg { constructor(s) { this.s = s >>> 0; } next() { this.s = (Math.imul(this.s, 1664525) + 1013904223) >>> 0; return this.s / 4294967296; } }
+
+const N_DOTS = 700;
+let model = null;
+const markImg = new Image();
+
+function buildModel(img) {
+  const oc = document.createElement('canvas');
+  oc.width = img.width; oc.height = img.height;
+  const ox = oc.getContext('2d'); ox.drawImage(img, 0, 0);
+  const data = ox.getImageData(0, 0, img.width, img.height).data;
+  const aspect = img.width / img.height;
+  const r = new Lcg(2024);
+  const dots = [];
+  let guard = 0;
+  while (dots.length < N_DOTS && guard++ < 400000) {
+    const px = Math.floor(r.next() * img.width), py = Math.floor(r.next() * img.height);
+    if (data[(py * img.width + px) * 4 + 3] > 140) {
+      // marca: x en -aspect/2..aspect/2, y en -0.5..0.5 (alto = 1)
+      dots.push({ mx: (px / img.width - 0.5) * aspect, my: py / img.height - 0.5,
+        th: r.next() * 6.283, ph: Math.acos(2 * r.next() - 1), p: r.next(), d: r.next(), b: r.next(), tw: r.next() * 6.28 });
+    }
+  }
+  const r2 = new Lcg(77);
+  const rays = Array.from({ length: 48 }, () => ({ a: r2.next() * 6.283, l: 0.35 + r2.next() * 0.7, w: 0.5 + r2.next() }));
+  const r3 = new Lcg(31);
+  const sparks = Array.from({ length: 36 }, () => ({ a: r3.next() * 6.283, v: 0.3 + r3.next() * 0.55, s: 0.5 + r3.next(), tw: r3.next() * 6.28 }));
+  const r4 = new Lcg(9);
+  const twinkles = Array.from({ length: 30 }, () => ({ x: (r4.next() * 2 - 1), y: (r4.next() * 2 - 1), s: 0.5 + r4.next(), ph: r4.next() * 6.28, d: r4.next() * 0.5 }));
+  const r5 = new Lcg(5);
+  const sky = Array.from({ length: 60 }, () => ({ x: r5.next(), y: r5.next(), s: 0.4 + r5.next(), ph: r5.next() * 6.28, f: 0.6 + r5.next() * 1.6 }));
+  return { dots, aspect, rays, sparks, twinkles, sky };
+}
+
+// Perímetro del marco (cuadrado redondeado), p en 0..1 → punto
+function framePoint(p, cx, cy, F) {
+  const rr = F * 0.22, s = F - 2 * rr;
+  const straight = 4 * s, arc = 2 * Math.PI * rr, L = straight + arc;
+  let d = p * L;
+  const h = F / 2;
+  const corners = [[cx + h - rr, cy - h + rr, -Math.PI / 2], [cx + h - rr, cy + h - rr, 0], [cx - h + rr, cy + h - rr, Math.PI / 2], [cx - h + rr, cy - h + rr, Math.PI]];
+  const starts = [[cx - h + rr, cy - h, 1, 0], [cx + h, cy - h + rr, 0, 1], [cx + h - rr, cy + h, -1, 0], [cx - h, cy + h - rr, 0, -1]];
+  for (let i = 0; i < 4; i++) {
+    if (d <= s) return [starts[i][0] + starts[i][2] * d, starts[i][1] + starts[i][3] * d];
+    d -= s;
+    const qa = arc / 4;
+    if (d <= qa) { const [ccx, ccy, a0] = corners[i]; const a = a0 + (d / qa) * Math.PI / 2; return [ccx + Math.cos(a) * rr, ccy + Math.sin(a) * rr]; }
+    d -= qa;
+  }
+  return [cx - h + rr, cy - h];
+}
+
+function roundedFramePath(cx, cy, F) {
+  const rr = F * 0.22, h = F / 2;
+  g.beginPath();
+  g.moveTo(cx - h + rr, cy - h);
+  g.lineTo(cx + h - rr, cy - h); g.arc(cx + h - rr, cy - h + rr, rr, -Math.PI / 2, 0);
+  g.lineTo(cx + h, cy + h - rr); g.arc(cx + h - rr, cy + h - rr, rr, 0, Math.PI / 2);
+  g.lineTo(cx - h + rr, cy + h); g.arc(cx - h + rr, cy + h - rr, rr, Math.PI / 2, Math.PI);
+  g.lineTo(cx - h, cy - h + rr); g.arc(cx - h + rr, cy - h + rr, rr, Math.PI, Math.PI * 1.5);
+  g.closePath();
+}
+
+function frameLength(F) { const rr = F * 0.22; return 4 * (F - 2 * rr) + 2 * Math.PI * rr; }
+
+function sparkle(x, y, r, col, a) {
+  if (a <= 0.01 || r <= 0) return;
+  const gr = g.createRadialGradient(x, y, 0, x, y, r * 3);
+  gr.addColorStop(0, rgba(col, a * 0.5)); gr.addColorStop(1, rgba(col, 0));
+  g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 3, 0, 6.283); g.fill();
+  const k = r * 0.28, l = r * 1.7;
+  g.fillStyle = rgba(col, a);
+  g.beginPath(); g.moveTo(x, y - l); g.lineTo(x + k, y - k); g.lineTo(x + l, y); g.lineTo(x + k, y + k);
+  g.lineTo(x, y + l); g.lineTo(x - k, y + k); g.lineTo(x - l, y); g.lineTo(x - k, y - k); g.closePath(); g.fill();
+}
+
+function draw(t) {
+  const m = model;
+  const w = W, h = H;
+  const u = Math.min(w, h * 0.6);
+  const cx = w / 2, cy = h * 0.44;
+  // fondo
+  const bg = g.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) * 0.75);
+  bg.addColorStop(0, rgba(NIGHT_IN, 1)); bg.addColorStop(1, rgba(NIGHT_OUT, 1));
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+
+  const skyA = seg(t, 0.1, 1.0) * (1 - 0.5 * seg(t, 2.4, 3.2));
+  for (const q of m.sky) sparkle(q.x * w, q.y * h, q.s * u * 0.004, GOLD_L, skyA * (0.5 + 0.5 * Math.sin(t * q.f * 2 + q.ph)) * 0.6);
+
+  const F = u * 0.78;                       // marco
+  const markH = F * 0.60;                   // alto de la marca dentro del marco
+  const rise = easeInOut(seg(t, 2.75, 3.35));
+  const by = cy - u * 0.16 * rise;          // centro de la marca
+  const fy = cy;                            // centro del marco
+
+  // 1-3. puntos: esfera → marco → marca, 4. resonancia
+  const appear = easeOut(seg(t, 0.0, 0.45));
+  const grow = easeInOut(seg(t, 0.45, 0.85));
+  const toFrame = easeInOut(seg(t, 0.75, 1.25));
+  const solid = easeOut(seg(t, 2.15, 2.5));
+  const sphR = u * (0.035 + 0.08 * grow) * appear;
+  const rot = t * 1.6;
+  if (solid < 1) for (const d of m.dots) {
+    // esfera
+    const sx = cx + sphR * Math.sin(d.ph) * Math.cos(d.th + rot);
+    const sy = cy + sphR * Math.cos(d.ph);
+    const depth = 0.55 + 0.45 * Math.sin(d.ph) * Math.sin(d.th + rot);
+    // marco
+    const [fx, fy2] = framePoint((d.p + t * 0.04) % 1, cx, fy, F);
+    // marca
+    const k = easeInOut(clamp01((seg(t, 1.2, 2.0) - d.d * 0.3) / 0.7));
+    const mx = cx + d.mx * markH, my = fy + d.my * markH;
+    let x = sx + (fx - sx) * toFrame, y = sy + (fy2 - sy) * toFrame;
+    x = x + (mx - x) * k; y = y + (my - y) * k;
+    // resonancia: onda que recorre la marca
+    const res = bell(t, 1.85, 2.15, 2.5);
+    y += Math.sin(d.mx * 16 - t * 22) * u * 0.012 * res;
+    x += Math.cos(d.my * 14 - t * 18) * u * 0.004 * res;
+    const tw = 0.55 + 0.45 * Math.sin(t * 9 + d.tw);
+    const a = (0.4 + 0.6 * d.b) * tw * appear * (1 - solid) * (toFrame > 0 ? 1 : depth);
+    g.fillStyle = rgba(d.b > 0.75 ? CREAM : GOLD, a);
+    g.beginPath(); g.arc(x, y, u * 0.0032 * (0.6 + d.b), 0, 6.283); g.fill();
+  }
+
+  // 2. doble borde luminoso del marco
+  const border = easeInOut(seg(t, 0.95, 1.5));
+  const frameFade = 1 - seg(t, 2.7, 3.1);
+  if (border > 0 && frameFade > 0) {
+    for (const [off, lw, a] of [[0, 0.012, 0.18], [0, 0.0045, 0.95], [-0.045, 0.008, 0.14], [-0.045, 0.0028, 0.75]]) {
+      const FF = F * (1 + off);
+      const L = frameLength(FF);
+      g.save();
+      g.setLineDash([L * border, L]);
+      g.lineDashOffset = 0;
+      roundedFramePath(cx, fy, FF);
+      g.strokeStyle = rgba(off === 0 ? GOLD_L : GOLD, a * frameFade);
+      g.lineWidth = u * lw; g.lineCap = 'round';
+      g.shadowColor = rgba(GOLD, 0.8 * frameFade); g.shadowBlur = u * 0.03;
+      g.stroke();
+      g.restore();
+    }
+    if (border < 1) { const [hx, hy] = framePoint(border * 0.999, cx, fy, F); sparkle(hx, hy, u * 0.016, CREAM, 1); }
+  }
+
+  // 4. la marca se vuelve sólida con resplandor
+  if (solid > 0) {
+    const pulse = 1 + 0.035 * Math.sin((t - 2.15) * 9) * (1 - seg(t, 2.6, 3.2));
+    const mh = markH * (0.96 + 0.04 * solid) * pulse;
+    const mw = mh * m.aspect;
+    const glow = g.createRadialGradient(cx, by, 0, cx, by, mw * 0.75);
+    glow.addColorStop(0, rgba(GOLD, 0.40 * solid)); glow.addColorStop(0.5, rgba(GOLD, 0.14 * solid)); glow.addColorStop(1, rgba(GOLD, 0));
+    g.fillStyle = glow; g.beginPath(); g.arc(cx, by, mw * 0.75, 0, 6.283); g.fill();
+    g.globalAlpha = solid;
+    g.drawImage(markImg, cx - mw / 2, by - mh / 2, mw, mh);
+    g.globalAlpha = 1;
+  }
+
+  // 5. estallido
+  const flash = bell(t, 2.3, 2.45, 2.95);
+  if (flash > 0) {
+    for (const r of m.rays) {
+      const len = u * r.l * (0.25 + flash);
+      g.strokeStyle = rgba(GOLD_L, 0.5 * flash * r.w / 1.5); g.lineWidth = u * 0.0035 * r.w;
+      g.beginPath(); g.moveTo(cx, by); g.lineTo(cx + Math.cos(r.a) * len, by + Math.sin(r.a) * len); g.stroke();
+    }
+    const fl = g.createRadialGradient(cx, by, 0, cx, by, u * 0.55 * (0.4 + flash));
+    fl.addColorStop(0, rgba(CREAM, 0.95 * flash)); fl.addColorStop(0.3, rgba(GOLD, 0.5 * flash)); fl.addColorStop(1, rgba(GOLD_D, 0));
+    g.fillStyle = fl; g.fillRect(0, 0, w, h);
+    sparkle(cx, by, u * 0.09 * flash, CREAM, flash);
+  }
+  for (let i = 0; i < 3; i++) {
+    const q = seg(t, 2.38 + i * 0.12, 3.15 + i * 0.12);
+    if (q > 0 && q < 1) {
+      g.strokeStyle = rgba(GOLD_L, 0.55 * (1 - q)); g.lineWidth = u * 0.004 * (1 - q) + 0.5;
+      g.beginPath(); g.arc(cx, by, u * (0.12 + 0.75 * easeOut(q)), 0, 6.283); g.stroke();
+    }
+  }
+  const fly = seg(t, 2.4, 3.4);
+  if (fly > 0 && fly < 1) for (const s of m.sparks) {
+    const dist = easeOut(fly) * u * s.v * 1.1;
+    const x = cx + Math.cos(s.a) * dist, y = by + Math.sin(s.a) * dist + fly * fly * u * 0.05;
+    const tail = u * 0.05 * (1 - fly);
+    g.strokeStyle = rgba(GOLD_L, 0.6 * (1 - fly)); g.lineWidth = u * 0.003;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x - Math.cos(s.a) * tail, y - Math.sin(s.a) * tail); g.stroke();
+    sparkle(x, y, u * 0.008 * s.s * (0.6 + 0.4 * Math.abs(Math.cos(t * 9 + s.tw))), CREAM, 1 - fly);
+  }
+  const twA = seg(t, 2.45, 2.7) * (1 - seg(t, 3.3, 3.75));
+  if (twA > 0) for (const q of m.twinkles) {
+    const a = twA * Math.max(0, Math.sin((t - 2.45 - q.d) * 7 + q.ph));
+    sparkle(cx + q.x * u * 0.55, by + q.y * u * 0.45, u * 0.012 * q.s, CREAM, a);
+  }
+
+  // 6. el nombre aparece con temblor de distorsión en capas, luego un brillo lo recorre
+  const name = seg(t, 2.95, 3.25);
+  if (name > 0) {
+    const fs = u * 0.22;
+    g.font = `700 ${fs}px CrimsonLogos, serif`;
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    const ty = by + markH * 0.5 + u * 0.27;
+    const glitch = 1 - seg(t, 3.05, 3.4);
+    const r = new Lcg(Math.floor(t * 30) + 7);
+    if (glitch > 0) {
+      const layers = [[GOLD_D, -1], [GOLD_L, 1], [GOLD, 0]];
+      for (const [col, dir] of layers) {
+        const dx = (r.next() * 2 - 1) * u * 0.03 * glitch + dir * u * 0.012 * glitch;
+        const dy = (r.next() * 2 - 1) * u * 0.006 * glitch;
+        g.fillStyle = rgba(col, 0.55 * name * glitch);
+        g.fillText('Logos', cx + dx, ty + dy);
+      }
+    }
+    const sh = -0.4 + 1.8 * seg(t, 3.25, 3.75);
+    const tw = g.measureText('Logos').width;
+    const grad = g.createLinearGradient(cx - tw / 2, ty - fs, cx + tw / 2, ty);
+    grad.addColorStop(0, rgba(GOLD_L, 1));
+    grad.addColorStop(clamp01(sh - 0.14), rgba(GOLD_L, 1));
+    grad.addColorStop(clamp01(sh), rgba([255, 255, 248], 1));
+    grad.addColorStop(clamp01(sh + 0.14), rgba(GOLD_L, 1));
+    grad.addColorStop(1, rgba(GOLD_L, 1));
+    g.save();
+    g.globalAlpha = name * (1 - 0.6 * glitch);
+    g.shadowColor = rgba(GOLD, 0.7); g.shadowBlur = u * 0.035;
+    g.fillStyle = grad; g.fillText('Logos', cx, ty);
+    g.restore();
+    const sub = seg(t, 3.2, 3.55);
+    if (sub > 0) {
+      g.font = `600 ${u * 0.034}px LoraLogos, serif`;
+      g.fillStyle = rgba(GOLD_L, 0.8 * sub);
+      g.letterSpacing = `${u * 0.012}px`;
+      g.fillText('BIBLIA Y DICCIONARIO', cx, ty + u * 0.085);
+      g.letterSpacing = '0px';
+    }
+  }
+  // fundido final
+  const out = seg(t, 3.6, TOTAL);
+  if (out > 0) { g.fillStyle = `rgba(250,246,238,${out})`; g.fillRect(0, 0, w, h); }
+}
+
+window.ready = new Promise(res => {
+  markImg.onload = async () => { await document.fonts.load('700 40px CrimsonLogos'); await document.fonts.load('600 20px LoraLogos'); model = buildModel(markImg); draw(0); res(true); };
+  markImg.src = '../app/src/main/res/drawable-nodpi/marca_logos.png';
+});
+window.frameAt = t => { draw(t); return cv.toDataURL('image/jpeg', 0.92); };
+if (!navigator.webdriver) {
+  let t0 = null;
+  window.ready.then(() => requestAnimationFrame(function loop(ts) { if (t0 === null) t0 = ts; draw(((ts - t0) / 1000) % (TOTAL + 0.6)); requestAnimationFrame(loop); }));
+}
+</script>
+</body>
+</html>
