@@ -38,6 +38,9 @@ Ve a [Releases](https://github.com/InvisibleTing/Logos/releases) y descarga `Log
 ```json
 [{"libro": 1, "capitulo": 1, "versiculo": 1, "texto": "…"}]
 ```
+```json
+{"local_title": "…", "local_abbreviation": "…", "books": [{"usfm": "GEN", "chapters": [{"usfm": "GEN.1", "items": [{"type": "verse", "verse_numbers": [1], "lines": ["…"]}]}]}]}
+```
 
 ### Formato para importar términos al diccionario
 

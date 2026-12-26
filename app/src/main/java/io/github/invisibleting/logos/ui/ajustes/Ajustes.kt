@@ -86,7 +86,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Una versión ya leída del archivo, esperando nombre antes de guardarse. */
-private class Pendiente(val versiculos: List<VersiculoImportado>, val sugerido: String)
+private class Pendiente(val versiculos: List<VersiculoImportado>, val sugerido: String, val codigoSugerido: String? = null)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -128,10 +128,9 @@ fun Ajustes(
         scope.launch {
             runCatching {
                 withContext(Dispatchers.IO) {
-                    val texto = context.contentResolver.openInputStream(uri)!!.bufferedReader().use { it.readText() }
-                    Importador.leer(texto)
+                    context.contentResolver.openInputStream(uri)!!.use { Importador.leer(it) }
                 }
-            }.onSuccess { pendiente = Pendiente(it, nombreArchivo(uri)) }
+            }.onSuccess { pendiente = Pendiente(it.versiculos, it.nombre ?: nombreArchivo(uri), it.codigo) }
                 .onFailure { aviso = "No se pudo importar: ${it.message ?: "archivo no válido"}" }
             trabajando = null
         }
@@ -362,7 +361,10 @@ fun Ajustes(
     pendiente?.let { pen ->
         var nombre by remember(pen) { mutableStateOf(pen.sugerido) }
         var codigo by remember(pen) {
-            mutableStateOf(pen.sugerido.uppercase().filter { it.isLetterOrDigit() }.take(8).ifBlank { "MIA" })
+            mutableStateOf(
+                (pen.codigoSugerido ?: pen.sugerido).uppercase().filter { it.isLetterOrDigit() }
+                    .take(if (pen.codigoSugerido != null) 10 else 8).ifBlank { "MIA" }
+            )
         }
         val repetido = versiones.any { it.incluida && it.codigo == codigo }
         AlertDialog(

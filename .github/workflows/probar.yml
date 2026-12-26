@@ -29,6 +29,10 @@ jobs:
           ./gradlew assembleRelease --stacktrace
           ls -la app/build/outputs/apk/release
 
+      - name: Preparar una Biblia de prueba para importar (Reina-Valera 1865, dominio público)
+        run: |
+          curl -sfL -o /tmp/rv1865.json https://raw.githubusercontent.com/scrollmapper/bible_databases/59b18c5af5845728c275d5b7178ad0d024172b1f/formats/json/SpaRV1865.json
+          python3 tools/archivo_de_prueba.py /tmp/rv1865.json /tmp/prueba.json
       - name: Permitir aceleración del emulador
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

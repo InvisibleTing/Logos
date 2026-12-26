@@ -128,6 +128,37 @@ adb("shell", "input", "swipe", "300", "1500", "300", "500", "400")
 time.sleep(1.5)
 foto("14_ajustes")
 
+# Importar una versión: la Reina-Valera 1865 (dominio público), que probar.yml prepara en /tmp/prueba.json
+if os.path.exists("/tmp/prueba.json"):
+    adb("push", "/tmp/prueba.json", "/sdcard/Download/prueba.json")
+    for _ in range(4):
+        if buscar("Importar versión (JSON)"):
+            break
+        adb("shell", "input", "swipe", "300", "1500", "300", "900", "400")
+        time.sleep(1)
+    tocar("Importar versión (JSON)", espera=4)
+    foto("15_selector")
+    if not buscar("prueba.json", False) and buscar("Show roots"):
+        tocar("Show roots", espera=2)
+        tocar("Downloads", espera=3)
+    tocar("prueba.json", False, espera=3)
+    for _ in range(30):
+        if buscar("Importar versión"):
+            break
+        time.sleep(2)
+    foto("16_importar")
+    ver("RV1865")
+    tocar("Importar", espera=3)
+    for _ in range(40):
+        if buscar("Entendido"):
+            break
+        time.sleep(3)
+    foto("17_importada")
+    ver("RV1865 ya está disponible")
+    tocar("Entendido")
+    ver("Importada · 31098 versículos")
+    foto("18_versiones")
+
 vivo = adb("shell", "pidof", PAQ).strip()
 log = adb("logcat", "-d", "-b", "crash")
 with open("capturas/errores.txt", "w") as f:

@@ -10,7 +10,7 @@ plugins {
 // El flujo «Publicar Logos» lee estos tres valores y crea el Release vX.Y.Z.
 val versionMajor = 0
 val versionMinor = 2
-val versionPatch = 1
+val versionPatch = 2
 
 val keystoreProps = Properties().apply {
     val f = rootProject.file("keystore.properties")
