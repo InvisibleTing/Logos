@@ -24,7 +24,7 @@ Ve a [Releases](https://github.com/InvisibleTing/Logos/releases) y descarga `Log
 
 - **Reina-Valera 1909:** dominio público. Se descarga al compilar desde [scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases) y se pasa a la numeración de versículos más usada hoy (31,102), sin cambiar las palabras (`tools/numeracion.py`).
 - **Las otras cuatro versiones** se descargan al compilar desde [eBible.org](https://ebible.org). Licencias y créditos en [`licencias/BIBLIAS.md`](licencias/BIBLIAS.md).
-- **RVR1960, LBLA y NVI** tienen derechos de autor (Sociedades Bíblicas Unidas, The Lockman Foundation y Biblica) y no vienen en la app.
+- **RVR1960, LBLA y NVI** tienen derechos de autor (Sociedades Bíblicas Unidas, The Lockman Foundation y Biblica) y no vienen en la app. El botón «RVR1960+» abre el pasaje en YouVersion.
 - **Diccionario:** texto original escrito para Logos (`tools/diccionario_fuente.py`), bajo la misma licencia MIT.
 
 ### Formatos para importar una versión

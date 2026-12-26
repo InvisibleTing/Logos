@@ -44,6 +44,7 @@ import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.FormatColorReset
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.LocalLibrary
+import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material3.AlertDialog
@@ -89,6 +90,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.invisibleting.logos.LogosApp
+import io.github.invisibleting.logos.data.EnLinea
 import io.github.invisibleting.logos.data.Libros
 import io.github.invisibleting.logos.data.Marca
 import io.github.invisibleting.logos.data.Prefs
@@ -144,6 +146,7 @@ fun Lector() {
     var editarNota by remember { mutableStateOf<Int?>(null) }
     var verDiccionario by remember { mutableStateOf<List<Termino>?>(null) }
     var comparando by remember { mutableStateOf<List<Int>?>(null) }
+    var enLinea by remember { mutableStateOf<List<Int>?>(null) }
     var resaltado by remember { mutableStateOf<Int?>(null) }
     val lista = rememberLazyListState()
 
@@ -343,6 +346,7 @@ fun Lector() {
                 alCompartir = { Compartir.texto(context, "“$cuerpo”\n— $etiqueta ($version)"); seleccion.clear() },
                 alImagen = { Compartir.imagen(context, cuerpo, etiqueta, version); seleccion.clear() },
                 alComparar = { comparando = elegidos },
+                alEnLinea = { enLinea = elegidos },
                 alDiccionario = { verDiccionario = LogosApp.diccionario.terminosEn(textoSel.joinToString(" ") { it.texto }) },
                 alCerrar = { seleccion.clear() },
             )
@@ -361,6 +365,37 @@ fun Lector() {
             inicial = marcas[n]?.nota ?: "",
             alGuardar = { t -> LogosApp.usuario.nota(libroN, cap, n, t); editarNota = null; seleccion.clear() },
             alCerrar = { editarNota = null },
+        )
+    }
+
+    enLinea?.let { nums ->
+        AlertDialog(
+            onDismissRequest = { enLinea = null },
+            title = { Text("Ver en otra versión") },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Text(
+                        "Se abre en YouVersion, que tiene permiso para mostrar estas versiones. Necesitas internet.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(bottom = 8.dp),
+                    )
+                    EnLinea.versiones.forEach { v ->
+                        Text(
+                            "${v.codigo} · ${v.nombre}",
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    enLinea = null
+                                    Compartir.abrir(context, EnLinea.enlace(v, libroN, cap, nums))
+                                }
+                                .padding(vertical = 13.dp),
+                        )
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { enLinea = null }) { Text("Cancelar") } },
         )
     }
 
@@ -520,6 +555,7 @@ private fun BarraSeleccion(
     alCompartir: () -> Unit,
     alImagen: () -> Unit,
     alComparar: () -> Unit,
+    alEnLinea: () -> Unit,
     alDiccionario: () -> Unit,
     alCerrar: () -> Unit,
 ) {
@@ -552,6 +588,7 @@ private fun BarraSeleccion(
                 Accion(if (favorito) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder, "Favorito", alFavorito)
                 Accion(Icons.AutoMirrored.Outlined.StickyNote2, "Nota", alNota)
                 Accion(Icons.Outlined.Compare, "Comparar", alComparar)
+                Accion(Icons.Outlined.Public, "RVR1960+", alEnLinea)
                 Accion(Icons.Outlined.ContentCopy, "Copiar", alCopiar)
                 Accion(Icons.Outlined.Share, "Compartir", alCompartir)
                 Accion(Icons.Outlined.Image, "Imagen", alImagen)

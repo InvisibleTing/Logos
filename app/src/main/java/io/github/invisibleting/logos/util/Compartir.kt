@@ -14,6 +14,7 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
+import android.net.Uri
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
@@ -29,6 +30,13 @@ object Compartir {
         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         cm.setPrimaryClip(ClipData.newPlainText("Logos", texto))
         Toast.makeText(context, aviso, Toast.LENGTH_SHORT).show()
+    }
+
+    /** Abre un enlace en YouVersion, si está instalada, o en el navegador. */
+    fun abrir(context: Context, url: String) {
+        runCatching {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }.onFailure { Toast.makeText(context, "No encontré una app para abrir el enlace", Toast.LENGTH_SHORT).show() }
     }
 
     fun texto(context: Context, texto: String) {

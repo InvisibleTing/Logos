@@ -240,7 +240,7 @@ fun Ajustes(
                 }
                 Nota(
                     "Puedes cargar otra versión desde un archivo JSON que tengas derecho a usar. " +
-                        "Se guarda solo en tu teléfono. La RVR1960, LBLA y NVI no vienen en la app porque requieren permiso de sus editoriales."
+                        "Se guarda solo en tu teléfono. La RVR1960, LBLA y NVI requieren permiso de sus editoriales: para verlas, selecciona un versículo y toca «RVR1960+»."
                 )
 
                 Seccion("Diccionario")
