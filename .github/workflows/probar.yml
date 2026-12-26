@@ -29,12 +29,6 @@ jobs:
           ./gradlew assembleRelease --stacktrace
           ls -la app/build/outputs/apk/release
 
-      - name: Revisar los enlaces a YouVersion
-        run: |
-          for r in 149/JHN.3.16 89/JHN.3.16 128/JHN.3.16 127/JHN.3.16 103/JHN.3.16 146/JHN.3.16 1782/JHN.3.16 176/JHN.3.16 149/JHN.3.16-18 149/SNG.2.4 149/NAM.1.7; do
-            t=$(curl -sL -A "Mozilla/5.0 (Linux; Android 14)" -w '\n%{http_code}' "https://www.bible.com/es/bible/$r" | python3 -c "import sys,re;s=sys.stdin.read();m=re.search(r'<title[^>]*>([^<]*)',s);print(s.strip()[-3:],m[1][:90] if m else '')")
-            echo "LINK $r $t"
-          done
       - name: Permitir aceleración del emulador
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
