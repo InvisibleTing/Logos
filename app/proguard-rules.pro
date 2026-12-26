@@ -1,3 +1,2 @@
-# Logos no usa reflexión; estas reglas solo mantienen informes de error legibles.
--keepattributes SourceFile,LineNumberTable
--renamesourcefileattribute SourceFile
+# Logos no usa reflexión; reglas mínimas.
+-dontwarn org.jetbrains.annotations.**

@@ -1,2118 +1,789 @@
 [
  {
-  "t": "Aarón",
-  "c": "Personaje",
-  "d": "Hermano mayor de Moisés y primer sumo sacerdote de Israel. Habló por Moisés ante el faraón y de él descienden los sacerdotes. Falló al hacer el becerro de oro, pero Dios confirmó su sacerdocio con la vara que floreció.",
-  "r": [
-   "Éx 4:14-16",
-   "Éx 28:1",
-   "Éx 32:1-6",
-   "Nm 17:8"
+  "termino": "Abba",
+  "definicion": "Palabra aramea que significa «padre», usada con cariño y confianza. Jesús la usó al orar en Getsemaní, y Pablo enseña que el creyente puede llamar así a Dios por el Espíritu.",
+  "referencias": [
+   "MRK.14.36",
+   "ROM.8.15",
+   "GAL.4.6"
   ]
  },
  {
-  "t": "Abba",
-  "c": "Concepto",
-  "d": "Palabra aramea para «padre», usada con cariño y confianza. Jesús la usó al orar, y el Espíritu nos enseña a llamar así a Dios.",
-  "r": [
-   "Mr 14:36",
-   "Ro 8:15",
-   "Gá 4:6"
+  "termino": "Abraham",
+  "definicion": "Patriarca de Israel, llamado por Dios a salir de Ur hacia Canaán. Recibió la promesa de una gran descendencia y de que en él serían benditas todas las familias de la tierra. Es modelo de fe.",
+  "referencias": [
+   "GEN.12.1",
+   "GEN.15.6",
+   "ROM.4.3",
+   "HEB.11.8"
   ]
  },
  {
-  "t": "Abel",
-  "c": "Personaje",
-  "d": "Segundo hijo de Adán y Eva, pastor de ovejas. Su ofrenda fue aceptada por Dios por su fe, y su hermano Caín lo mató por envidia. Es el primer justo que muere en la Biblia.",
-  "r": [
-   "Gn 4:2-10",
-   "He 11:4"
+  "termino": "Adopción",
+  "definicion": "Acto por el cual Dios recibe como hijos a quienes creen en Cristo, con todos los derechos de la familia de Dios, incluida la herencia.",
+  "referencias": [
+   "ROM.8.15",
+   "GAL.4.5",
+   "EPH.1.5"
   ]
  },
  {
-  "t": "Abraham",
-  "c": "Personaje",
-  "d": "Padre del pueblo de Israel y modelo de fe. Dios lo llamó a salir de Ur hacia Canaán y le prometió una gran descendencia y bendición para todas las naciones. Antes se llamaba Abram. Creyó a Dios y le fue contado por justicia.",
-  "r": [
-   "Gn 12:1-3",
-   "Gn 15:5-6",
-   "Gn 22:1-18",
-   "Ro 4:1-3",
-   "He 11:8-10"
-  ],
-  "a": [
-   "Abram"
+  "termino": "Alianza",
+  "definicion": "Véase Pacto. Acuerdo solemne entre Dios y su pueblo, con promesas y compromisos.",
+  "referencias": [
+   "GEN.9.9",
+   "JER.31.31"
   ]
  },
  {
-  "t": "Adán",
-  "c": "Personaje",
-  "d": "El primer hombre, formado por Dios del polvo de la tierra y puesto en el huerto del Edén. Por su desobediencia entró el pecado en el mundo; Pablo presenta a Cristo como el «postrer Adán» que trae vida.",
-  "r": [
-   "Gn 2:7",
-   "Gn 3:1-19",
-   "Ro 5:12-19",
-   "1Co 15:22"
+  "termino": "Altar",
+  "definicion": "Lugar elevado, de piedra, tierra o metal, donde se ofrecían sacrificios y ofrendas a Dios. En el tabernáculo había un altar de bronce para holocaustos y uno de oro para el incienso.",
+  "referencias": [
+   "GEN.8.20",
+   "EXO.27.1",
+   "EXO.30.1"
   ]
  },
  {
-  "t": "Aleluya",
-  "c": "Concepto",
-  "d": "Expresión hebrea que significa «alaben al Señor». Abre y cierra varios salmos y resuena en el Apocalipsis.",
-  "r": [
-   "Sal 150:1",
-   "Ap 19:1-6"
+  "termino": "Amén",
+  "definicion": "Palabra hebrea que significa «así sea» o «es verdad». Se dice para afirmar una oración, una alabanza o una enseñanza. Cristo es llamado «el Amén».",
+  "referencias": [
+   "DEU.27.15",
+   "PSA.41.13",
+   "REV.3.14"
   ]
  },
  {
-  "t": "Amor",
-  "c": "Concepto",
-  "d": "En la Biblia, más que un sentimiento: es entregarse por el bien del otro. Dios es amor y lo mostró enviando a su Hijo. El primer mandamiento es amar a Dios y el segundo amar al prójimo.",
-  "r": [
-   "Dt 6:5",
-   "Jn 3:16",
-   "1Co 13:4-7",
-   "1Jn 4:7-10"
-  ],
-  "a": [
-   "caridad"
+  "termino": "Ángel",
+  "definicion": "Ser espiritual creado por Dios que le sirve y lleva sus mensajes. La palabra significa «mensajero». Algunos se mencionan por nombre, como Gabriel y Miguel.",
+  "referencias": [
+   "LUK.1.26",
+   "HEB.1.14",
+   "DAN.10.13"
   ]
  },
  {
-  "t": "Amén",
-  "c": "Concepto",
-  "d": "Palabra hebrea que significa «así sea» o «es verdad». Se dice para afirmar una oración o una enseñanza. Jesús la usaba al comienzo de sus dichos («de cierto»), y él mismo es llamado «el Amén».",
-  "r": [
-   "Dt 27:15",
-   "2Co 1:20",
-   "Ap 3:14"
+  "termino": "Apóstol",
+  "definicion": "«Enviado». Nombre de los doce discípulos que Jesús escogió para estar con él y enviarlos a predicar. También se aplica a Pablo y a otros enviados de la iglesia primitiva.",
+  "referencias": [
+   "MAT.10.2",
+   "LUK.6.13",
+   "ROM.1.1"
   ]
  },
  {
-  "t": "Ana",
-  "c": "Personaje",
-  "d": "Madre del profeta Samuel. Era estéril y oró con angustia en el templo de Silo; Dios le dio un hijo y ella lo dedicó al Señor. Su cántico de alabanza se parece al de María.",
-  "r": [
-   "1S 1:9-20",
-   "1S 2:1-10"
+  "termino": "Arca de Noé",
+  "definicion": "Gran embarcación de madera que Noé construyó por orden de Dios para salvar a su familia y a los animales durante el diluvio.",
+  "referencias": [
+   "GEN.6.14",
+   "GEN.7.1",
+   "HEB.11.7"
   ]
  },
  {
-  "t": "Andrés",
-  "c": "Personaje",
-  "d": "Uno de los doce apóstoles, pescador de Betsaida y hermano de Simón Pedro. Fue discípulo de Juan el Bautista y llevó a su hermano a conocer a Jesús.",
-  "r": [
-   "Jn 1:40-42",
-   "Mt 4:18-20",
-   "Jn 6:8-9"
-  ]
- },
- {
-  "t": "Antioquía",
-  "c": "Lugar",
-  "d": "Ciudad de Siria donde a los discípulos se les llamó cristianos por primera vez. Desde su iglesia salieron Pablo y Bernabé a su primer viaje misionero.",
-  "r": [
-   "Hch 11:26",
-   "Hch 13:1-3"
-  ]
- },
- {
-  "t": "Apóstol",
-  "c": "Concepto",
-  "d": "«Enviado». Los doce discípulos que Jesús eligió para estar con él y enviarlos a predicar; después también Pablo y otros.",
-  "r": [
-   "Mr 3:13-19",
-   "Hch 1:21-26",
-   "Ro 1:1"
-  ],
-  "a": [
-   "apóstoles"
-  ]
- },
- {
-  "t": "Arca de Noé",
-  "c": "Objetos y costumbres",
-  "d": "Gran embarcación de madera que Noé construyó por mandato de Dios para salvarse del diluvio con su familia y los animales.",
-  "r": [
-   "Gn 6:14-16",
-   "Gn 7:1",
-   "1P 3:20"
-  ]
- },
- {
-  "t": "Arca del pacto",
-  "c": "Objetos y costumbres",
-  "d": "Cofre de madera de acacia cubierto de oro, con dos querubines encima. Guardaba las tablas de la ley y estaba en el lugar santísimo; representaba la presencia de Dios.",
-  "r": [
-   "Éx 25:10-22",
-   "Jos 3:15-17",
-   "2S 6:12-15",
-   "He 9:4"
-  ],
-  "a": [
-   "arca de la alianza"
-  ]
- },
- {
-  "t": "Arrepentimiento",
-  "c": "Concepto",
-  "d": "Cambio de mente y de dirección: dejar el pecado y volverse a Dios. Fue el centro de la predicación de Juan el Bautista, de Jesús y de los apóstoles.",
-  "r": [
-   "Mt 3:2",
-   "Mr 1:15",
-   "Hch 2:38",
-   "2Co 7:10"
-  ],
-  "a": [
-   "arrepentíos",
-   "arrepentirse",
-   "arrepentimiento"
-  ]
- },
- {
-  "t": "Ayuno",
-  "c": "Objetos y costumbres",
-  "d": "Dejar de comer por un tiempo para dedicarse a Dios en oración y humildad. Jesús ayunó cuarenta días en el desierto y enseñó a ayunar sin buscar la aprobación de la gente.",
-  "r": [
-   "Is 58:6-7",
-   "Mt 4:2",
-   "Mt 6:16-18",
-   "Hch 13:2-3"
-  ],
-  "a": [
-   "ayunar",
-   "ayunó"
-  ]
- },
- {
-  "t": "Babilonia",
-  "c": "Lugar",
-  "d": "Gran ciudad y imperio a orillas del río Éufrates. Su rey Nabucodonosor destruyó Jerusalén y llevó cautivo al pueblo de Judá. En el Apocalipsis es símbolo del mundo opuesto a Dios.",
-  "r": [
-   "2R 25:8-11",
-   "Sal 137:1",
-   "Dn 1:1-2",
-   "Ap 18:2"
-  ]
- },
- {
-  "t": "Bautismo",
-  "c": "Concepto",
-  "d": "Acto de sumergir en agua como señal de arrepentimiento y de unión con Cristo en su muerte y resurrección. Jesús mandó bautizar a sus discípulos en el nombre del Padre, del Hijo y del Espíritu Santo.",
-  "r": [
-   "Mt 3:11",
-   "Mt 28:19",
-   "Ro 6:3-4",
-   "Hch 8:36-38"
-  ],
-  "a": [
-   "bautizar",
-   "bautizado",
-   "bautizados"
-  ]
- },
- {
-  "t": "Belén",
-  "c": "Lugar",
-  "d": "Pequeña ciudad de Judá cerca de Jerusalén, «casa del pan». Allí nació David y, según la profecía de Miqueas, allí nació Jesús.",
-  "r": [
-   "Rt 1:19",
-   "Mi 5:2",
-   "Lc 2:4-7"
-  ]
- },
- {
-  "t": "Bendición",
-  "c": "Concepto",
-  "d": "Favor y bien que viene de Dios; también la palabra con que alguien desea ese bien a otro en el nombre de Dios.",
-  "r": [
-   "Gn 12:2-3",
-   "Nm 6:24-26",
-   "Ef 1:3"
-  ],
-  "a": [
-   "bendecir",
-   "bendito",
-   "bendijo"
-  ]
- },
- {
-  "t": "Bernabé",
-  "c": "Personaje",
-  "d": "Creyente de Chipre cuyo nombre significa «hijo de consolación». Presentó a Pablo ante los apóstoles y lo acompañó en su primer viaje misionero.",
-  "r": [
-   "Hch 4:36-37",
-   "Hch 9:27",
-   "Hch 11:22-26",
-   "Hch 13:2"
-  ]
- },
- {
-  "t": "Betania",
-  "c": "Lugar",
-  "d": "Aldea en el monte de los Olivos, cerca de Jerusalén. Allí vivían Marta, María y Lázaro, y Jesús se hospedaba en ella.",
-  "r": [
-   "Jn 11:1",
-   "Mt 21:17",
-   "Lc 24:50"
-  ]
- },
- {
-  "t": "Bienaventurado",
-  "c": "Concepto",
-  "d": "Dichoso, feliz de verdad por estar en el favor de Dios. Jesús empezó el Sermón del Monte con las bienaventuranzas.",
-  "r": [
-   "Sal 1:1",
-   "Mt 5:3-12"
-  ],
-  "a": [
-   "bienaventurados",
-   "bienaventuranzas"
-  ]
- },
- {
-  "t": "Caleb",
-  "c": "Personaje",
-  "d": "Uno de los doce espías enviados a Canaán. Junto con Josué confió en que Dios les daría la tierra, y por su fidelidad entró en ella y recibió Hebrón.",
-  "r": [
-   "Nm 13:30",
-   "Nm 14:6-9",
-   "Jos 14:6-14"
-  ]
- },
- {
-  "t": "Canaán",
-  "c": "Lugar",
-  "d": "Tierra entre el río Jordán y el mar Mediterráneo que Dios prometió a Abraham y a sus descendientes. Se le llama la tierra «que fluye leche y miel».",
-  "r": [
-   "Gn 12:5-7",
-   "Éx 3:8",
-   "Jos 1:2-4"
-  ],
-  "a": [
-   "cananeos"
-  ]
- },
- {
-  "t": "Capernaum",
-  "c": "Lugar",
-  "d": "Ciudad a orillas del mar de Galilea donde Jesús vivió durante su ministerio. Allí sanó a muchos y enseñó en la sinagoga.",
-  "r": [
-   "Mt 4:13",
-   "Mr 2:1-12",
-   "Jn 6:59"
-  ],
-  "a": [
-   "Capernaúm"
-  ]
- },
- {
-  "t": "Caín",
-  "c": "Personaje",
-  "d": "Primer hijo de Adán y Eva, labrador. Mató a su hermano Abel por envidia y fue condenado a andar errante, aunque Dios le puso una señal para protegerlo.",
-  "r": [
-   "Gn 4:1-16",
-   "1Jn 3:12"
-  ]
- },
- {
-  "t": "Cielo",
-  "c": "Concepto",
-  "d": "El firmamento sobre la tierra y, sobre todo, la morada de Dios, donde está su trono. Los creyentes esperan cielos nuevos y tierra nueva.",
-  "r": [
-   "Gn 1:1",
-   "Mt 6:9",
-   "Jn 14:2-3",
-   "Ap 21:1"
-  ],
-  "a": [
-   "cielos"
-  ]
- },
- {
-  "t": "Circuncisión",
-  "c": "Objetos y costumbres",
-  "d": "Corte del prepucio que Dios mandó a Abraham como señal del pacto con su descendencia. El Nuevo Testamento enseña que lo que vale es la circuncisión del corazón.",
-  "r": [
-   "Gn 17:10-11",
-   "Dt 10:16",
-   "Ro 2:28-29",
-   "Gá 5:6"
-  ],
-  "a": [
-   "circuncidar",
-   "circuncidado"
-  ]
- },
- {
-  "t": "Conversión",
-  "c": "Concepto",
-  "d": "Volverse a Dios dejando el pecado: es la respuesta de fe y arrepentimiento al evangelio.",
-  "r": [
-   "Hch 3:19",
-   "1Ts 1:9"
-  ],
-  "a": [
-   "convertíos",
-   "convertirse"
-  ]
- },
- {
-  "t": "Cordero de Dios",
-  "c": "Concepto",
-  "d": "Título de Jesús dado por Juan el Bautista. Él es el sacrificio perfecto que quita el pecado del mundo, como el cordero de la Pascua.",
-  "r": [
-   "Is 53:7",
-   "Jn 1:29",
-   "1P 1:19",
-   "Ap 5:12"
-  ],
-  "a": [
-   "Cordero"
-  ]
- },
- {
-  "t": "Corinto",
-  "c": "Lugar",
-  "d": "Ciudad griega, rica y famosa por su inmoralidad. Pablo fundó allí una iglesia y le escribió al menos dos cartas.",
-  "r": [
-   "Hch 18:1-11",
-   "1Co 1:2"
-  ],
-  "a": [
-   "corintios"
-  ]
- },
- {
-  "t": "Cristo",
-  "c": "Concepto",
-  "d": "Palabra griega que significa «ungido», igual que «Mesías» en hebreo. Es el título de Jesús como el Rey y Salvador prometido por Dios.",
-  "r": [
-   "Mt 16:16",
-   "Jn 1:41",
-   "Hch 2:36"
-  ]
- },
- {
-  "t": "Cruz",
-  "c": "Concepto",
-  "d": "Instrumento romano de ejecución, el más cruel y vergonzoso. Jesús murió en una cruz por nuestros pecados, y por eso es el centro del mensaje cristiano. Llamó a sus seguidores a tomar su cruz cada día.",
-  "r": [
-   "Lc 9:23",
-   "1Co 1:18",
-   "Fil 2:8",
-   "Col 2:14"
-  ],
-  "a": [
-   "crucificado",
-   "crucificar"
-  ]
- },
- {
-  "t": "Damasco",
-  "c": "Lugar",
-  "d": "Antigua capital de Siria. En el camino hacia ella Saulo de Tarso tuvo su encuentro con Jesús resucitado.",
-  "r": [
-   "Hch 9:3-8",
-   "2Co 11:32"
-  ]
- },
- {
-  "t": "Daniel",
-  "c": "Personaje",
-  "d": "Joven judío llevado cautivo a Babilonia, donde sirvió a varios reyes. Fue fiel a Dios: interpretó sueños, sobrevivió al foso de los leones y recibió visiones sobre el futuro.",
-  "r": [
-   "Dn 1:8",
-   "Dn 2:19-23",
-   "Dn 6:10-23"
-  ]
- },
- {
-  "t": "David",
-  "c": "Personaje",
-  "d": "Pastor de Belén que llegó a ser el segundo rey de Israel. Venció a Goliat, hizo de Jerusalén su capital y escribió muchos salmos. Pecó gravemente con Betsabé y se arrepintió. Dios le prometió un reino eterno, cumplido en Jesús, «hijo de David».",
-  "r": [
-   "1S 16:7-13",
-   "1S 17:45-50",
-   "2S 7:12-16",
-   "Sal 51:1-4",
-   "Mt 1:1"
-  ]
- },
- {
-  "t": "Denario",
-  "c": "Objetos y costumbres",
-  "d": "Moneda romana de plata, el salario normal de un día de trabajo. Llevaba la imagen del césar.",
-  "r": [
-   "Mt 20:2",
-   "Mt 22:19-21"
-  ],
-  "a": [
-   "denarios"
-  ]
- },
- {
-  "t": "Diezmo",
-  "c": "Objetos y costumbres",
-  "d": "La décima parte de lo que se recibía, dada a Dios para sostener a los levitas, el culto y a los necesitados.",
-  "r": [
-   "Gn 14:20",
-   "Lv 27:30",
-   "Mal 3:10"
-  ],
-  "a": [
-   "diezmos"
-  ]
- },
- {
-  "t": "Discípulo",
-  "c": "Concepto",
-  "d": "Alumno o seguidor que aprende de un maestro y vive como él. Jesús llamó a hacer discípulos de todas las naciones.",
-  "r": [
-   "Mt 28:19",
-   "Lc 14:27",
-   "Jn 8:31"
-  ],
-  "a": [
-   "discípulos"
-  ]
- },
- {
-  "t": "Débora",
-  "c": "Personaje",
-  "d": "Profetisa y jueza de Israel. Animó a Barac a pelear contra el ejército de Sísara y celebró la victoria con un cántico.",
-  "r": [
-   "Jue 4:4-9",
-   "Jue 5:1-3"
-  ]
- },
- {
-  "t": "Edén",
-  "c": "Lugar",
-  "d": "Huerto plantado por Dios donde puso a Adán y Eva. Allí estaban el árbol de la vida y el árbol del conocimiento del bien y del mal.",
-  "r": [
-   "Gn 2:8-15",
-   "Gn 3:23-24"
-  ]
- },
- {
-  "t": "Egipto",
-  "c": "Lugar",
-  "d": "Gran nación al sur de Canaán, regada por el río Nilo. Allí vivió José, allí fue esclavo Israel hasta el éxodo, y allí se refugió la familia de Jesús.",
-  "r": [
-   "Gn 41:41",
-   "Éx 1:8-14",
-   "Éx 12:40-41",
-   "Mt 2:13-15"
-  ],
-  "a": [
-   "egipcios"
-  ]
- },
- {
-  "t": "Elección",
-  "c": "Concepto",
-  "d": "La decisión libre y llena de gracia por la que Dios escoge a personas y a un pueblo para sí, no por sus méritos.",
-  "r": [
-   "Dt 7:6-8",
-   "Ef 1:4-5",
-   "1P 2:9"
-  ],
-  "a": [
-   "escogidos",
-   "elegidos"
-  ]
- },
- {
-  "t": "Eliseo",
-  "c": "Personaje",
-  "d": "Discípulo y sucesor de Elías. Recibió una doble porción de su espíritu e hizo muchos milagros, como la sanidad de Naamán.",
-  "r": [
-   "1R 19:19-21",
-   "2R 2:9-15",
-   "2R 5:9-14"
-  ]
- },
- {
-  "t": "Elías",
-  "c": "Personaje",
-  "d": "Profeta del reino del norte en tiempos del rey Acab. Anunció la sequía, venció a los profetas de Baal en el monte Carmelo y fue llevado al cielo en un torbellino. Apareció con Jesús en la transfiguración.",
-  "r": [
-   "1R 17:1",
-   "1R 18:36-39",
-   "1R 19:11-13",
-   "2R 2:11",
-   "Mt 17:3"
-  ]
- },
- {
-  "t": "Emanuel",
-  "c": "Concepto",
-  "d": "Nombre que significa «Dios con nosotros». Isaías lo anunció y Mateo lo aplica al nacimiento de Jesús.",
-  "r": [
-   "Is 7:14",
-   "Mt 1:23"
-  ],
-  "a": [
-   "Emmanuel"
-  ]
- },
- {
-  "t": "Escribas",
-  "c": "Pueblos y grupos",
-  "d": "Maestros que copiaban, estudiaban y enseñaban la ley de Moisés. En los evangelios suelen aparecer junto a los fariseos.",
-  "r": [
-   "Esd 7:6",
-   "Mr 12:28-34",
-   "Mt 7:28-29"
-  ],
-  "a": [
-   "escriba"
-  ]
- },
- {
-  "t": "Esperanza",
-  "c": "Concepto",
-  "d": "Expectativa segura de lo que Dios ha prometido. No es un simple deseo, porque se apoya en la fidelidad de Dios y en la resurrección de Cristo.",
-  "r": [
-   "Ro 5:3-5",
-   "Ro 15:13",
-   "1P 1:3",
-   "He 6:19"
-  ]
- },
- {
-  "t": "Espíritu Santo",
-  "c": "Concepto",
-  "d": "La tercera persona de la Trinidad. Dios mismo que da vida, inspira las Escrituras, convence de pecado, habita en los creyentes y les da sus dones y su fruto. Fue derramado sobre la iglesia en Pentecostés.",
-  "r": [
-   "Gn 1:2",
-   "Jn 14:16-17",
-   "Hch 2:1-4",
-   "Gá 5:22-23"
-  ],
-  "a": [
-   "Consolador",
-   "Espíritu"
-  ]
- },
- {
-  "t": "Esteban",
-  "c": "Personaje",
-  "d": "Uno de los siete servidores elegidos en la iglesia de Jerusalén, lleno de fe y del Espíritu Santo. Fue el primer mártir cristiano: murió apedreado mientras perdonaba a sus verdugos.",
-  "r": [
-   "Hch 6:5-8",
-   "Hch 7:55-60"
-  ]
- },
- {
-  "t": "Ester",
-  "c": "Personaje",
-  "d": "Joven judía que llegó a ser reina de Persia. Arriesgó su vida al presentarse ante el rey sin ser llamada y así salvó a su pueblo del plan de Amán. La fiesta de Purim recuerda esa liberación.",
-  "r": [
-   "Est 4:14-16",
-   "Est 7:3-6",
-   "Est 9:26-28"
-  ]
- },
- {
-  "t": "Eva",
-  "c": "Personaje",
-  "d": "La primera mujer, formada por Dios de la costilla de Adán. Fue engañada por la serpiente y comió del fruto prohibido. Su nombre se relaciona con «vida», porque es madre de todos los vivientes.",
-  "r": [
-   "Gn 2:21-23",
-   "Gn 3:1-6",
-   "Gn 3:20"
-  ]
- },
- {
-  "t": "Evangelio",
-  "c": "Concepto",
-  "d": "«Buena noticia». El mensaje de que Dios salva por medio de la vida, muerte y resurrección de Jesucristo. También se llaman así los cuatro libros que narran la vida de Jesús.",
-  "r": [
-   "Mr 1:1",
-   "Ro 1:16",
-   "1Co 15:1-4"
-  ],
-  "a": [
-   "evangelios"
+  "termino": "Arca del pacto",
+  "definicion": "Cofre de madera de acacia cubierto de oro que guardaba las tablas de la ley. Estaba en el Lugar Santísimo y su tapa se llamaba propiciatorio. Representaba la presencia de Dios en medio de Israel.",
+  "referencias": [
+   "EXO.25.10",
+   "DEU.10.5",
+   "HEB.9.4"
   ]
- },
- {
-  "t": "Expiación",
-  "c": "Concepto",
-  "d": "Cubrir o quitar el pecado para restaurar la relación con Dios. En el Antiguo Testamento se hacía con sacrificios; en el Nuevo, Cristo se ofrece a sí mismo una vez para siempre.",
-  "r": [
-   "Lv 16:30",
-   "Ro 3:25",
-   "He 9:12",
-   "1Jn 2:2"
-  ],
-  "a": [
-   "propiciación"
-  ]
- },
- {
-  "t": "Ezequiel",
-  "c": "Personaje",
-  "d": "Sacerdote y profeta llevado cautivo a Babilonia. Tuvo visiones de la gloria de Dios y anunció la restauración de Israel, como la visión del valle de los huesos secos.",
-  "r": [
-   "Ez 1:1",
-   "Ez 36:26-27",
-   "Ez 37:1-14"
+ },
+ {
+  "termino": "Arrepentimiento",
+  "definicion": "Cambio de mente y de dirección: reconocer el pecado, dolerse por él y volverse a Dios. Es parte central del mensaje de Juan el Bautista, de Jesús y de los apóstoles.",
+  "referencias": [
+   "MAT.3.2",
+   "MRK.1.15",
+   "ACT.2.38",
+   "2CO.7.10"
+  ]
+ },
+ {
+  "termino": "Ayuno",
+  "definicion": "Abstenerse de comer por un tiempo para buscar a Dios, humillarse u orar con más dedicación. Jesús enseñó a hacerlo sin ostentación.",
+  "referencias": [
+   "MAT.6.16",
+   "EST.4.16",
+   "ACT.13.2"
   ]
- },
- {
-  "t": "Fariseos",
-  "c": "Pueblos y grupos",
-  "d": "Grupo religioso judío muy estricto en guardar la ley y las tradiciones. Jesús criticó a muchos de ellos por su hipocresía, aunque algunos, como Nicodemo y Pablo, lo siguieron.",
-  "r": [
-   "Mt 23:1-7",
-   "Lc 18:10-14",
-   "Hch 23:6"
-  ],
-  "a": [
-   "fariseo"
-  ]
- },
- {
-  "t": "Fe",
-  "c": "Concepto",
-  "d": "Confianza plena en Dios y en lo que él promete. La Biblia la define como la certeza de lo que se espera; sin ella es imposible agradar a Dios. Por la fe en Cristo somos salvos.",
-  "r": [
-   "Gn 15:6",
-   "Hab 2:4",
-   "Ro 10:17",
-   "Ef 2:8",
-   "He 11:1-6"
-  ],
-  "a": [
-   "creer",
-   "creyó"
-  ]
- },
- {
-  "t": "Filacteria",
-  "c": "Objetos y costumbres",
-  "d": "Pequeña caja de cuero con textos de la ley que algunos judíos se ataban a la frente y al brazo. Jesús criticó a quienes las agrandaban para presumir.",
-  "r": [
-   "Dt 6:8",
-   "Mt 23:5"
-  ],
-  "a": [
-   "filacterias"
-  ]
  },
  {
-  "t": "Filisteos",
-  "c": "Pueblos y grupos",
-  "d": "Pueblo de la costa de Canaán, enemigo frecuente de Israel en tiempos de los jueces y de Saúl. Goliat era filisteo.",
-  "r": [
-   "Jue 16:23",
-   "1S 17:4",
-   "2S 5:17-25"
-  ],
-  "a": [
-   "filisteo"
+  "termino": "Babel",
+  "definicion": "Ciudad donde los hombres quisieron edificar una torre que llegara al cielo. Dios confundió su lengua y los esparció por la tierra. Más tarde, Babilonia.",
+  "referencias": [
+   "GEN.11.4",
+   "GEN.11.9"
   ]
  },
  {
-  "t": "Fruto del Espíritu",
-  "c": "Concepto",
-  "d": "Las cualidades que el Espíritu Santo produce en el creyente: amor, gozo, paz, paciencia, benignidad, bondad, fe, mansedumbre y templanza.",
-  "r": [
-   "Gá 5:22-23",
-   "Jn 15:5"
-  ]
- },
- {
-  "t": "Gabriel",
-  "c": "Personaje",
-  "d": "Ángel enviado por Dios con mensajes importantes. Explicó visiones a Daniel, anunció a Zacarías el nacimiento de Juan y a María el de Jesús.",
-  "r": [
-   "Dn 9:21-22",
-   "Lc 1:19",
-   "Lc 1:26-31"
-  ]
- },
- {
-  "t": "Galilea",
-  "c": "Lugar",
-  "d": "Región del norte de Israel, alrededor del mar del mismo nombre. Allí se crió Jesús y realizó gran parte de su ministerio.",
-  "r": [
-   "Mt 4:23",
-   "Lc 4:14",
-   "Jn 2:1"
+  "termino": "Babilonia",
+  "definicion": "Gran ciudad e imperio a orillas del Éufrates. Bajo Nabucodonosor destruyó Jerusalén y llevó cautivo a Judá. En Apocalipsis simboliza el sistema mundano opuesto a Dios.",
+  "referencias": [
+   "2KI.25.1",
+   "DAN.1.1",
+   "REV.18.2"
   ]
  },
- {
-  "t": "Gedeón",
-  "c": "Personaje",
-  "d": "Juez de Israel a quien Dios llamó para librar al pueblo de los madianitas. Pidió señales con un vellón y venció con solo trescientos hombres.",
-  "r": [
-   "Jue 6:11-16",
-   "Jue 6:36-40",
-   "Jue 7:7"
+ {
+  "termino": "Bautismo",
+  "definicion": "Acto de sumergir en agua como señal de arrepentimiento y de unión con Cristo en su muerte y resurrección. Jesús mandó bautizar a los discípulos de todas las naciones.",
+  "referencias": [
+   "MAT.3.13",
+   "MAT.28.19",
+   "ROM.6.4",
+   "ACT.2.41"
   ]
  },
  {
-  "t": "Gentiles",
-  "c": "Pueblos y grupos",
-  "d": "Los pueblos que no son judíos. El evangelio es también para ellos, y Pablo fue enviado especialmente a predicarles.",
-  "r": [
-   "Is 49:6",
-   "Hch 10:45",
-   "Ro 15:9-12",
-   "Ef 3:6"
-  ],
-  "a": [
-   "gentil"
+  "termino": "Belén",
+  "definicion": "Pequeña ciudad de Judá, cerca de Jerusalén. Allí nació David y, según la profecía de Miqueas, allí nació Jesús.",
+  "referencias": [
+   "RUT.1.19",
+   "MIC.5.2",
+   "LUK.2.4"
   ]
  },
- {
-  "t": "Getsemaní",
-  "c": "Lugar",
-  "d": "Huerto al pie del monte de los Olivos donde Jesús oró con angustia antes de ser arrestado: «No sea como yo quiero, sino como tú».",
-  "r": [
-   "Mt 26:36-46",
-   "Mr 14:32-36"
+ {
+  "termino": "Bendición",
+  "definicion": "Favor y bien que Dios concede, o la palabra con que se invoca ese favor sobre alguien. También es alabar a Dios por lo que es y hace.",
+  "referencias": [
+   "GEN.12.2",
+   "NUM.6.24",
+   "EPH.1.3"
   ]
  },
  {
-  "t": "Gloria",
-  "c": "Concepto",
-  "d": "El peso, el esplendor y la majestad de Dios que se manifiesta. También es la alabanza que se le da y el destino final de los creyentes.",
-  "r": [
-   "Éx 33:18-22",
-   "Is 6:3",
-   "Jn 1:14",
-   "Ro 8:18"
-  ],
-  "a": [
-   "glorificar",
-   "glorioso"
+  "termino": "Bienaventurado",
+  "definicion": "Dichoso, feliz por gozar del favor de Dios. Es la palabra con que empiezan los Salmos y las bienaventuranzas del Sermón del monte.",
+  "referencias": [
+   "PSA.1.1",
+   "MAT.5.3"
   ]
  },
- {
-  "t": "Goliat",
-  "c": "Personaje",
-  "d": "Gigante filisteo de Gat que desafió al ejército de Israel. El joven David lo venció con una honda y una piedra, confiando en el nombre del Señor.",
-  "r": [
-   "1S 17:4",
-   "1S 17:45-50"
+ {
+  "termino": "Canaán",
+  "definicion": "Tierra prometida por Dios a Abraham y su descendencia, entre el río Jordán y el mar Mediterráneo. Israel la conquistó bajo Josué.",
+  "referencias": [
+   "GEN.12.5",
+   "GEN.17.8",
+   "JOS.1.2"
   ]
  },
  {
-  "t": "Gracia",
-  "c": "Concepto",
-  "d": "Favor de Dios que no merecemos. La salvación es por gracia, por medio de la fe, como un regalo, no por obras.",
-  "r": [
-   "Jn 1:16-17",
-   "Ro 3:24",
-   "2Co 12:9",
-   "Ef 2:8-9"
+  "termino": "Circuncisión",
+  "definicion": "Corte del prepucio que Dios dio a Abraham como señal del pacto. En el Nuevo Testamento se habla de la circuncisión del corazón, obra del Espíritu.",
+  "referencias": [
+   "GEN.17.10",
+   "ROM.2.29",
+   "COL.2.11"
   ]
  },
  {
-  "t": "Gólgota",
-  "c": "Lugar",
-  "d": "Lugar a las afueras de Jerusalén donde Jesús fue crucificado. Su nombre significa «lugar de la calavera»; en latín se le llama Calvario.",
-  "r": [
-   "Mt 27:33",
-   "Lc 23:33",
-   "Jn 19:17"
-  ],
-  "a": [
-   "Calvario"
+  "termino": "Cordero de Dios",
+  "definicion": "Título que Juan el Bautista dio a Jesús, que se ofrece como sacrificio perfecto para quitar el pecado del mundo, como el cordero de la Pascua.",
+  "referencias": [
+   "JHN.1.29",
+   "1CO.5.7",
+   "REV.5.12"
   ]
  },
  {
-  "t": "Hebreos",
-  "c": "Pueblos y grupos",
-  "d": "Nombre antiguo del pueblo de Israel, usado sobre todo frente a otras naciones; también es el título de una carta del Nuevo Testamento.",
-  "r": [
-   "Gn 14:13",
-   "Éx 3:18",
-   "Fil 3:5"
-  ],
-  "a": [
-   "hebreo"
+  "termino": "Cruz",
+  "definicion": "Instrumento romano de ejecución en el que murió Jesús. En el Nuevo Testamento representa su sacrificio por los pecadores y también el llamado a seguirle negándose a sí mismo.",
+  "referencias": [
+   "MAT.16.24",
+   "1CO.1.18",
+   "PHP.2.8"
   ]
  },
  {
-  "t": "Herodes",
-  "c": "Personaje",
-  "d": "Nombre de varios gobernantes de la familia herodiana. Herodes el Grande mandó matar a los niños de Belén; su hijo Herodes Antipas hizo decapitar a Juan el Bautista; Herodes Agripa I persiguió a la iglesia.",
-  "r": [
-   "Mt 2:16",
-   "Mr 6:17-28",
-   "Hch 12:1-3"
+  "termino": "David",
+  "definicion": "Pastor de Belén ungido como segundo rey de Israel. Venció a Goliat, escribió muchos salmos y recibió la promesa de un reino eterno, cumplida en el Mesías, «hijo de David».",
+  "referencias": [
+   "1SA.16.13",
+   "1SA.17.49",
+   "2SA.7.16",
+   "MAT.1.1"
   ]
  },
  {
-  "t": "Hijo del Hombre",
-  "c": "Concepto",
-  "d": "Título que Jesús usaba con más frecuencia para hablar de sí mismo. Viene de la visión de Daniel de uno que recibe un reino eterno.",
-  "r": [
-   "Dn 7:13-14",
-   "Mr 10:45",
-   "Lc 19:10"
+  "termino": "Diezmo",
+  "definicion": "La décima parte de los frutos o ingresos, apartada para Dios. Abraham dio el diezmo a Melquisedec, y la ley lo destinaba al sostén de los levitas y los necesitados.",
+  "referencias": [
+   "GEN.14.20",
+   "LEV.27.30",
+   "MAL.3.10"
   ]
  },
  {
-  "t": "Holocausto",
-  "c": "Objetos y costumbres",
-  "d": "Sacrificio en el que el animal se quemaba por completo sobre el altar, como entrega total a Dios.",
-  "r": [
-   "Lv 1:3-9",
-   "Gn 22:2",
-   "Mr 12:33"
-  ],
-  "a": [
-   "holocaustos"
+  "termino": "Diluvio",
+  "definicion": "Inundación con la que Dios juzgó la maldad de la humanidad en tiempos de Noé. Después hizo pacto de no volver a destruir la tierra con agua, con el arco iris como señal.",
+  "referencias": [
+   "GEN.7.17",
+   "GEN.9.13",
+   "MAT.24.38"
   ]
  },
  {
-  "t": "Hosanna",
-  "c": "Concepto",
-  "d": "Exclamación hebrea que significa «salva ahora». La multitud la gritó al recibir a Jesús en Jerusalén.",
-  "r": [
-   "Sal 118:25-26",
-   "Mt 21:9"
+  "termino": "Discípulo",
+  "definicion": "Aprendiz y seguidor de un maestro. Los discípulos de Jesús aprenden de él y obedecen sus enseñanzas. La Gran Comisión manda hacer discípulos de todas las naciones.",
+  "referencias": [
+   "MAT.28.19",
+   "LUK.14.27",
+   "JHN.13.35"
   ]
  },
  {
-  "t": "Iglesia",
-  "c": "Concepto",
-  "d": "La comunidad de los llamados por Dios que creen en Jesucristo. El Nuevo Testamento la describe como el cuerpo de Cristo, su esposa y templo del Espíritu. También se llama así a cada congregación local.",
-  "r": [
-   "Mt 16:18",
-   "Hch 2:42-47",
-   "1Co 12:27",
-   "Ef 5:25"
-  ],
-  "a": [
-   "iglesias",
-   "congregación"
+  "termino": "Edén",
+  "definicion": "Huerto que Dios plantó al oriente para Adán y Eva, con el árbol de la vida y el árbol del conocimiento del bien y del mal.",
+  "referencias": [
+   "GEN.2.8",
+   "GEN.3.23"
   ]
  },
  {
-  "t": "Incienso",
-  "c": "Objetos y costumbres",
-  "d": "Resina aromática que se quemaba en el altar del incienso; simboliza las oraciones que suben a Dios. Los magos lo ofrecieron a Jesús.",
-  "r": [
-   "Éx 30:7-8",
-   "Sal 141:2",
-   "Mt 2:11",
-   "Ap 8:3-4"
+  "termino": "Egipto",
+  "definicion": "Nación junto al río Nilo. José llegó a gobernar allí; después Israel fue esclavizado y Dios lo libró por medio de Moisés en el éxodo.",
+  "referencias": [
+   "GEN.41.41",
+   "EXO.1.13",
+   "EXO.12.41"
   ]
  },
  {
-  "t": "Infierno",
-  "c": "Concepto",
-  "d": "Lugar de castigo y separación de Dios para los que lo rechazan. Jesús habló de él con seriedad, a veces con la palabra Gehena.",
-  "r": [
-   "Mt 10:28",
-   "Mt 25:41",
-   "Ap 20:14-15"
-  ],
-  "a": [
-   "Gehena"
+  "termino": "Elías",
+  "definicion": "Profeta de Israel en tiempos del rey Acab. Enfrentó a los profetas de Baal en el monte Carmelo y fue llevado al cielo en un torbellino.",
+  "referencias": [
+   "1KI.17.1",
+   "1KI.18.38",
+   "2KI.2.11"
   ]
  },
  {
-  "t": "Isaac",
-  "c": "Personaje",
-  "d": "Hijo que Dios prometió a Abraham y Sara en su vejez; su nombre significa «risa». Abraham estuvo dispuesto a ofrecerlo, y Dios proveyó un carnero. Fue padre de Esaú y Jacob.",
-  "r": [
-   "Gn 21:1-3",
-   "Gn 22:7-13",
-   "Gn 25:21-26"
+  "termino": "Emanuel",
+  "definicion": "Nombre que significa «Dios con nosotros». Isaías lo anunció y Mateo lo aplica al nacimiento de Jesús.",
+  "referencias": [
+   "ISA.7.14",
+   "MAT.1.23"
   ]
  },
  {
-  "t": "Isaías",
-  "c": "Personaje",
-  "d": "Profeta de Judá en el siglo VIII a. C. Vio la santidad de Dios en el templo y anunció tanto juicio como esperanza. Sus profecías del Siervo sufriente se aplican a Jesús.",
-  "r": [
-   "Is 6:1-8",
-   "Is 9:6-7",
-   "Is 53:3-6"
+  "termino": "Espíritu Santo",
+  "definicion": "Tercera persona de la Trinidad. Fue prometido por Jesús como Consolador, descendió en Pentecostés, habita en el creyente, lo guía a toda verdad y produce su fruto.",
+  "referencias": [
+   "JHN.14.26",
+   "ACT.2.4",
+   "GAL.5.22"
   ]
  },
  {
-  "t": "Ismael",
-  "c": "Personaje",
-  "d": "Hijo de Abraham y de Agar, la sierva egipcia. Dios escuchó su llanto en el desierto y prometió hacer de él una gran nación.",
-  "r": [
-   "Gn 16:11",
-   "Gn 21:14-18"
+  "termino": "Evangelio",
+  "definicion": "«Buena noticia»: el mensaje de que Dios salva por medio de la vida, muerte y resurrección de Jesucristo. También se llama así a cada uno de los cuatro libros que narran su vida.",
+  "referencias": [
+   "MRK.1.1",
+   "ROM.1.16",
+   "1CO.15.1"
   ]
  },
  {
-  "t": "Israel",
-  "c": "Pueblos y grupos",
-  "d": "Nombre que Dios dio a Jacob y, por extensión, al pueblo formado por sus doce tribus. Después de Salomón, también fue el nombre del reino del norte.",
-  "r": [
-   "Gn 32:28",
-   "Éx 19:5-6",
-   "1R 12:19-20",
-   "Ro 9:6"
-  ],
-  "a": [
-   "israelitas"
+  "termino": "Éxodo",
+  "definicion": "Salida de Israel de la esclavitud en Egipto, guiado por Moisés, con las plagas, la Pascua y el paso del mar Rojo. Es también el nombre del segundo libro de la Biblia.",
+  "referencias": [
+   "EXO.12.31",
+   "EXO.14.21"
   ]
  },
  {
-  "t": "Jacob",
-  "c": "Personaje",
-  "d": "Hijo de Isaac y hermano gemelo de Esaú. Obtuvo la primogenitura y la bendición, soñó con una escalera al cielo y luchó con Dios en Peniel, donde recibió el nombre de Israel. Sus doce hijos dieron origen a las tribus.",
-  "r": [
-   "Gn 25:29-34",
-   "Gn 28:10-15",
-   "Gn 32:24-30",
-   "Gn 35:22-26"
+  "termino": "Expiación",
+  "definicion": "Obra por la cual el pecado es cubierto y quitado, y se restablece la comunión con Dios. En la ley se hacía con sacrificios; en Cristo se cumple de una vez para siempre.",
+  "referencias": [
+   "LEV.16.30",
+   "ROM.3.25",
+   "HEB.9.12"
   ]
  },
  {
-  "t": "Jehová",
-  "c": "Concepto",
-  "d": "Forma tradicional en español del nombre propio de Dios revelado a Moisés (YHWH), relacionado con «Yo soy el que soy». Muchas versiones lo traducen «el Señor».",
-  "r": [
-   "Éx 3:14-15",
-   "Éx 6:3",
-   "Sal 83:18"
-  ],
-  "a": [
-   "Yahvé",
-   "Jehovah"
+  "termino": "Fariseos",
+  "definicion": "Grupo religioso judío que cuidaba con rigor la ley y las tradiciones de los ancianos. Jesús reprendió a muchos por su hipocresía. Pablo había sido fariseo.",
+  "referencias": [
+   "MAT.23.13",
+   "LUK.18.11",
+   "PHP.3.5"
   ]
  },
  {
-  "t": "Jeremías",
-  "c": "Personaje",
-  "d": "Profeta de Judá llamado desde joven. Anunció la caída de Jerusalén ante Babilonia y sufrió rechazo y cárcel. Prometió un nuevo pacto escrito en el corazón. Se le conoce como «el profeta llorón».",
-  "r": [
-   "Jer 1:4-10",
-   "Jer 29:11",
-   "Jer 31:31-34"
+  "termino": "Fe",
+  "definicion": "Confianza en Dios y en sus promesas, aunque no se vean. Por la fe en Cristo la persona es justificada, y sin fe es imposible agradar a Dios.",
+  "referencias": [
+   "HEB.11.1",
+   "HEB.11.6",
+   "ROM.5.1",
+   "EPH.2.8"
   ]
  },
  {
-  "t": "Jericó",
-  "c": "Lugar",
-  "d": "Ciudad amurallada cerca del río Jordán, la primera que conquistó Israel en Canaán: sus muros cayeron al sonido de las trompetas. En tiempos de Jesús vivía allí Zaqueo.",
-  "r": [
-   "Jos 6:1-5",
-   "Jos 6:20",
-   "Lc 19:1"
+  "termino": "Galilea",
+  "definicion": "Región al norte de Israel, alrededor del mar del mismo nombre. Allí creció Jesús, en Nazaret, y realizó gran parte de su ministerio.",
+  "referencias": [
+   "MAT.4.23",
+   "LUK.2.39"
   ]
  },
  {
-  "t": "Jerusalén",
-  "c": "Lugar",
-  "d": "Ciudad santa, capital del reino de David y sede del templo. Allí Jesús fue crucificado y resucitó, y allí nació la iglesia en Pentecostés. Se le llama también Sion; el Apocalipsis habla de la nueva Jerusalén.",
-  "r": [
-   "2S 5:6-7",
-   "1R 8:1",
-   "Lc 19:41",
-   "Hch 2:1-5",
-   "Ap 21:2"
+  "termino": "Gentiles",
+  "definicion": "Personas que no son del pueblo judío; las naciones. El evangelio fue anunciado también a ellos, y en Cristo forman un solo pueblo con los creyentes judíos.",
+  "referencias": [
+   "ACT.10.45",
+   "ROM.1.16",
+   "EPH.2.14"
   ]
  },
  {
-  "t": "Jesús",
-  "c": "Personaje",
-  "d": "El Hijo de Dios hecho hombre, nacido de la virgen María en Belén. Enseñó, sanó y anunció el reino de Dios; murió crucificado por los pecados del mundo y resucitó al tercer día. Es el Cristo o Mesías prometido.",
-  "r": [
-   "Mt 1:21",
-   "Jn 1:14",
-   "Jn 14:6",
-   "1Co 15:3-4",
-   "Fil 2:5-11"
-  ],
-  "a": [
-   "Jesucristo",
-   "Jesus"
+  "termino": "Gloria",
+  "definicion": "Esplendor, honra y majestad de Dios que se manifiesta. Dar gloria a Dios es reconocer y alabar su grandeza.",
+  "referencias": [
+   "EXO.33.18",
+   "PSA.19.1",
+   "JHN.1.14"
   ]
  },
  {
-  "t": "Job",
-  "c": "Personaje",
-  "d": "Hombre justo de la tierra de Uz que perdió sus bienes, sus hijos y su salud. Discutió con sus amigos sobre el porqué del sufrimiento, y al final Dios le habló y lo restauró.",
-  "r": [
-   "Job 1:1",
-   "Job 1:20-22",
-   "Job 19:25",
-   "Job 42:10"
+  "termino": "Gólgota",
+  "definicion": "Lugar a las afueras de Jerusalén donde Jesús fue crucificado. El nombre significa «lugar de la calavera»; en latín, Calvario.",
+  "referencias": [
+   "MAT.27.33",
+   "JHN.19.17"
   ]
  },
  {
-  "t": "Jonás",
-  "c": "Personaje",
-  "d": "Profeta enviado a predicar a Nínive. Huyó en un barco, fue tragado por un gran pez y, tras ser librado, predicó; la ciudad se arrepintió. Jesús usó su historia como señal de su resurrección.",
-  "r": [
-   "Jon 1:1-3",
-   "Jon 1:17",
-   "Jon 3:4-10",
-   "Mt 12:40"
+  "termino": "Gracia",
+  "definicion": "Favor inmerecido de Dios. La salvación es por gracia, por medio de la fe, y no por obras. La gracia también capacita al creyente para vivir y servir.",
+  "referencias": [
+   "EPH.2.8",
+   "ROM.3.24",
+   "2CO.12.9",
+   "TIT.2.11"
   ]
  },
  {
-  "t": "Jordán",
-  "c": "Lugar",
-  "d": "Principal río de Israel, que baja del norte al mar Muerto. Israel lo cruzó en seco para entrar en Canaán, Naamán se lavó en él y Jesús fue bautizado allí.",
-  "r": [
-   "Jos 3:14-17",
-   "2R 5:14",
-   "Mt 3:13-17"
+  "termino": "Hosanna",
+  "definicion": "Expresión hebrea que significa «salva ahora». La multitud la gritó cuando Jesús entró en Jerusalén.",
+  "referencias": [
+   "PSA.118.25",
+   "MAT.21.9"
   ]
  },
  {
-  "t": "Josué",
-  "c": "Personaje",
-  "d": "Ayudante y sucesor de Moisés. Guió a Israel en la conquista de Canaán, empezando por la caída de Jericó, y repartió la tierra entre las tribus.",
-  "r": [
-   "Jos 1:6-9",
-   "Jos 6:20",
-   "Jos 24:15"
+  "termino": "Ídolo",
+  "definicion": "Imagen o cosa a la que se rinde el culto que solo corresponde a Dios. La ley lo prohíbe en los primeros mandamientos.",
+  "referencias": [
+   "EXO.20.4",
+   "ISA.44.9",
+   "1JN.5.21"
   ]
  },
  {
-  "t": "José",
-  "c": "Personaje",
-  "d": "Hijo favorito de Jacob, vendido por sus hermanos como esclavo. En Egipto llegó a gobernador, salvó a su familia del hambre y perdonó a sus hermanos. También se llama así al esposo de María, carpintero de Nazaret.",
-  "r": [
-   "Gn 37:3-4",
-   "Gn 41:39-41",
-   "Gn 50:20",
-   "Mt 1:18-24"
+  "termino": "Iglesia",
+  "definicion": "«Asamblea» de los llamados. Es el conjunto de los creyentes en Cristo, su cuerpo, y también cada congregación local.",
+  "referencias": [
+   "MAT.16.18",
+   "ACT.2.47",
+   "EPH.1.22",
+   "1CO.12.27"
   ]
  },
  {
-  "t": "Juan (apóstol)",
-  "c": "Personaje",
-  "d": "Hijo de Zebedeo y hermano de Jacobo, pescador de Galilea. Fue uno de los tres discípulos más cercanos a Jesús, «el discípulo amado». Se le atribuyen el cuarto evangelio, tres cartas y el Apocalipsis.",
-  "r": [
-   "Mr 1:19-20",
-   "Jn 19:26-27",
-   "Jn 21:20-24",
-   "Ap 1:9"
+  "termino": "Israel",
+  "definicion": "Nombre que Dios dio a Jacob, que significa «el que lucha con Dios». Luego designa al pueblo de sus doce hijos y, más tarde, al reino del norte.",
+  "referencias": [
+   "GEN.32.28",
+   "EXO.19.6",
+   "1KI.12.20"
   ]
  },
  {
-  "t": "Juan el Bautista",
-  "c": "Personaje",
-  "d": "Profeta que preparó el camino para Jesús. Predicaba arrepentimiento en el desierto y bautizaba en el río Jordán. Señaló a Jesús como «el Cordero de Dios» y fue decapitado por Herodes Antipas.",
-  "r": [
-   "Mt 3:1-6",
-   "Jn 1:29",
-   "Mt 14:3-10"
-  ],
-  "a": [
-   "Bautista"
+  "termino": "Jehová",
+  "definicion": "Forma tradicional en español del nombre propio de Dios en hebreo (YHWH), revelado a Moisés. Se relaciona con «Yo soy el que soy». Otras versiones lo traducen como «el Señor».",
+  "referencias": [
+   "EXO.3.14",
+   "EXO.6.3",
+   "PSA.83.18"
   ]
  },
  {
-  "t": "Judas Iscariote",
-  "c": "Personaje",
-  "d": "Uno de los doce apóstoles; llevaba la bolsa del dinero. Entregó a Jesús a los principales sacerdotes por treinta piezas de plata, y después, lleno de remordimiento, se quitó la vida.",
-  "r": [
-   "Mt 26:14-16",
-   "Mt 26:47-49",
-   "Jn 12:6"
-  ],
-  "a": [
-   "Iscariote"
+  "termino": "Jerusalén",
+  "definicion": "Ciudad que David tomó y convirtió en capital de Israel. Allí Salomón edificó el templo y allí murió y resucitó Jesús. Apocalipsis habla de una nueva Jerusalén.",
+  "referencias": [
+   "2SA.5.7",
+   "1KI.6.1",
+   "LUK.24.47",
+   "REV.21.2"
   ]
  },
  {
-  "t": "Juicio",
-  "c": "Concepto",
-  "d": "La acción de Dios como juez justo que da a cada uno conforme a sus obras. La Biblia anuncia un juicio final ante el trono de Cristo.",
-  "r": [
-   "Ec 12:14",
-   "Mt 25:31-33",
-   "2Co 5:10",
-   "He 9:27"
-  ],
-  "a": [
-   "juzgar"
+  "termino": "Jesucristo",
+  "definicion": "Jesús de Nazaret, el Hijo de Dios hecho hombre. «Jesús» significa «Jehová salva» y «Cristo» significa «ungido». Murió por los pecados, resucitó al tercer día y volverá.",
+  "referencias": [
+   "MAT.1.21",
+   "JHN.1.14",
+   "1CO.15.3",
+   "ACT.1.11"
   ]
  },
  {
-  "t": "Justificación",
-  "c": "Concepto",
-  "d": "Acto de Dios por el que declara justo al pecador que cree en Cristo, no por sus obras sino por la fe.",
-  "r": [
-   "Ro 3:24-28",
-   "Ro 5:1",
-   "Gá 2:16"
-  ],
-  "a": [
-   "justificados",
-   "justificado"
+  "termino": "Jordán",
+  "definicion": "Principal río de Israel, que corre del monte Hermón al mar Muerto. Israel lo cruzó para entrar en Canaán, y en él fue bautizado Jesús.",
+  "referencias": [
+   "JOS.3.17",
+   "MAT.3.13"
   ]
  },
  {
-  "t": "Levitas",
-  "c": "Pueblos y grupos",
-  "d": "Descendientes de Leví, tribu apartada para servir en el tabernáculo y el templo. No recibieron territorio, porque el Señor era su heredad.",
-  "r": [
-   "Nm 3:5-9",
-   "Dt 10:8-9"
-  ],
-  "a": [
-   "levita",
-   "Leví"
+  "termino": "Juan el Bautista",
+  "definicion": "Profeta que preparó el camino del Mesías llamando al arrepentimiento y bautizando en el Jordán. Bautizó a Jesús y lo señaló como el Cordero de Dios.",
+  "referencias": [
+   "MAT.3.1",
+   "JHN.1.29",
+   "LUK.1.13"
   ]
  },
  {
-  "t": "Ley",
-  "c": "Concepto",
-  "d": "Las instrucciones de Dios para su pueblo, sobre todo las dadas por medio de Moisés, que empiezan con los Diez Mandamientos. La ley muestra el pecado y apunta a Cristo, que la cumple.",
-  "r": [
-   "Éx 20:1-17",
-   "Sal 19:7",
-   "Mt 5:17",
-   "Ro 3:20",
-   "Gá 3:24"
-  ],
-  "a": [
-   "mandamientos"
+  "termino": "Juicio",
+  "definicion": "Acción de Dios como juez justo que da a cada uno conforme a sus obras. La Biblia anuncia un juicio final.",
+  "referencias": [
+   "ECC.12.14",
+   "ROM.14.10",
+   "REV.20.12"
   ]
  },
  {
-  "t": "Lucas",
-  "c": "Personaje",
-  "d": "Médico y compañero de viajes de Pablo. Escribió el evangelio que lleva su nombre y el libro de los Hechos, con una investigación cuidadosa de los hechos.",
-  "r": [
-   "Col 4:14",
-   "Lc 1:1-4",
-   "2Ti 4:11"
+  "termino": "Justificación",
+  "definicion": "Acto de Dios que declara justo al pecador que cree en Cristo, no por sus obras sino por la fe.",
+  "referencias": [
+   "ROM.3.28",
+   "ROM.5.1",
+   "GAL.2.16"
   ]
  },
  {
-  "t": "Lázaro",
-  "c": "Personaje",
-  "d": "Hermano de Marta y María, vecino de Betania y amigo de Jesús. Murió y, después de cuatro días en el sepulcro, Jesús lo resucitó. También se llama así al mendigo de la parábola del rico.",
-  "r": [
-   "Jn 11:1-5",
-   "Jn 11:38-44",
-   "Lc 16:19-25"
+  "termino": "Levitas",
+  "definicion": "Descendientes de Leví, apartados para servir en el tabernáculo y el templo. De ellos, la familia de Aarón eran los sacerdotes.",
+  "referencias": [
+   "NUM.3.6",
+   "NUM.18.21",
+   "DEU.10.8"
   ]
  },
  {
-  "t": "Maná",
-  "c": "Objetos y costumbres",
-  "d": "Alimento que Dios hizo caer del cielo cada mañana para Israel en el desierto, durante cuarenta años. Jesús se presentó como el verdadero pan del cielo.",
-  "r": [
-   "Éx 16:14-15",
-   "Éx 16:35",
-   "Jn 6:31-35"
+  "termino": "Ley",
+  "definicion": "Las instrucciones que Dios dio a Israel por medio de Moisés, incluidos los Diez Mandamientos. También se llama así a los cinco primeros libros de la Biblia (la Torá).",
+  "referencias": [
+   "EXO.20.1",
+   "DEU.5.1",
+   "MAT.5.17",
+   "ROM.7.12"
   ]
  },
  {
-  "t": "Mar Rojo",
-  "c": "Lugar",
-  "d": "Mar que Dios abrió para que Israel lo cruzara en seco al salir de Egipto; el ejército del faraón se ahogó en él.",
-  "r": [
-   "Éx 14:21-29",
-   "Éx 15:4"
+  "termino": "Maná",
+  "definicion": "Alimento que Dios dio a Israel en el desierto durante cuarenta años; aparecía cada mañana como escarcha. Jesús se presenta como el verdadero pan del cielo.",
+  "referencias": [
+   "EXO.16.15",
+   "DEU.8.3",
+   "JHN.6.31"
   ]
  },
  {
-  "t": "Marta",
-  "c": "Personaje",
-  "d": "Hermana de María y de Lázaro, en Betania. Recibía a Jesús en su casa; él le enseñó que lo más importante es escuchar su palabra, y ante ella dijo: «Yo soy la resurrección y la vida».",
-  "r": [
-   "Lc 10:38-42",
-   "Jn 11:20-27"
+  "termino": "Mesías",
+  "definicion": "«Ungido», en hebreo. Es el rey y libertador prometido por Dios en los profetas. En griego se dice «Cristo». El Nuevo Testamento proclama que Jesús es el Mesías.",
+  "referencias": [
+   "DAN.9.25",
+   "JHN.1.41",
+   "JHN.4.25"
   ]
  },
  {
-  "t": "María",
-  "c": "Personaje",
-  "d": "Joven de Nazaret elegida para ser la madre de Jesús. Recibió el anuncio del ángel Gabriel con fe y alabó a Dios en el Magníficat. Estuvo junto a la cruz y con los discípulos después de la resurrección.",
-  "r": [
-   "Lc 1:26-38",
-   "Lc 1:46-55",
-   "Jn 19:25-27",
-   "Hch 1:14"
+  "termino": "Milagro",
+  "definicion": "Hecho extraordinario que muestra el poder de Dios, también llamado señal o prodigio. Los milagros de Jesús confirmaban quién era él.",
+  "referencias": [
+   "EXO.7.3",
+   "JHN.2.11",
+   "ACT.2.22"
   ]
  },
  {
-  "t": "María Magdalena",
-  "c": "Personaje",
-  "d": "Seguidora de Jesús de quien él había echado siete demonios. Estuvo en la crucifixión y fue la primera en ver a Jesús resucitado.",
-  "r": [
-   "Lc 8:2",
-   "Jn 20:1",
-   "Jn 20:11-18"
-  ],
-  "a": [
-   "Magdalena"
+  "termino": "Moisés",
+  "definicion": "Libertador y legislador de Israel. Dios lo llamó desde la zarza ardiente, sacó por medio de él a Israel de Egipto y le dio la ley en el monte Sinaí.",
+  "referencias": [
+   "EXO.3.10",
+   "EXO.20.1",
+   "DEU.34.10"
   ]
  },
  {
-  "t": "Mateo",
-  "c": "Personaje",
-  "d": "Cobrador de impuestos llamado por Jesús a ser apóstol; también se le llama Leví. Se le atribuye el primer evangelio, que muestra a Jesús como el Mesías prometido.",
-  "r": [
-   "Mt 9:9-13",
-   "Mr 2:14"
-  ],
-  "a": [
-   "Leví"
+  "termino": "Nazaret",
+  "definicion": "Pueblo de Galilea donde se crió Jesús; por eso fue llamado «Jesús de Nazaret».",
+  "referencias": [
+   "LUK.1.26",
+   "MAT.2.23",
+   "JHN.1.46"
   ]
  },
  {
-  "t": "Melquisedec",
-  "c": "Personaje",
-  "d": "Rey de Salem y sacerdote del Dios Altísimo que bendijo a Abraham. La carta a los Hebreos lo presenta como figura del sacerdocio eterno de Cristo.",
-  "r": [
-   "Gn 14:18-20",
-   "Sal 110:4",
-   "He 7:1-3"
+  "termino": "Oración",
+  "definicion": "Hablar con Dios: alabar, dar gracias, confesar y pedir. Jesús enseñó el Padre Nuestro y animó a orar siempre sin desanimarse.",
+  "referencias": [
+   "MAT.6.9",
+   "LUK.18.1",
+   "PHP.4.6",
+   "1TH.5.17"
   ]
  },
  {
-  "t": "Mesías",
-  "c": "Concepto",
-  "d": "Palabra hebrea que significa «ungido». Es el rey y salvador que los profetas anunciaron, descendiente de David. El Nuevo Testamento proclama que Jesús es el Mesías.",
-  "r": [
-   "Dn 9:25",
-   "Jn 1:41",
-   "Jn 4:25-26"
+  "termino": "Pacto",
+  "definicion": "Acuerdo solemne con promesas y compromisos. Dios hizo pactos con Noé, Abraham, Israel en el Sinaí y David, y anunció un nuevo pacto cumplido en Cristo.",
+  "referencias": [
+   "GEN.9.9",
+   "GEN.17.7",
+   "JER.31.31",
+   "LUK.22.20"
   ]
  },
  {
-  "t": "Miguel",
-  "c": "Personaje",
-  "d": "Arcángel que aparece como protector del pueblo de Dios y guerrero contra el dragón.",
-  "r": [
-   "Dn 12:1",
-   "Jud 1:9",
-   "Ap 12:7"
+  "termino": "Parábola",
+  "definicion": "Relato breve tomado de la vida diaria para enseñar una verdad espiritual. Jesús enseñó mucho con parábolas, como la del sembrador y la del hijo pródigo.",
+  "referencias": [
+   "MAT.13.3",
+   "LUK.15.11"
   ]
  },
  {
-  "t": "Milagro",
-  "c": "Concepto",
-  "d": "Obra poderosa de Dios que va más allá de lo natural. En los evangelios los milagros de Jesús son señales de que el reino de Dios llegó.",
-  "r": [
-   "Éx 14:21",
-   "Jn 2:11",
-   "Jn 20:30-31",
-   "Hch 2:22"
-  ],
-  "a": [
-   "milagros",
-   "señales",
-   "prodigios"
+  "termino": "Pascua",
+  "definicion": "Fiesta que recuerda la noche en que Dios libró a Israel de Egipto y el ángel pasó de largo las casas marcadas con la sangre del cordero. Jesús murió en tiempo de Pascua.",
+  "referencias": [
+   "EXO.12.11",
+   "LUK.22.15",
+   "1CO.5.7"
   ]
  },
  {
-  "t": "Mirra",
-  "c": "Objetos y costumbres",
-  "d": "Resina aromática y costosa usada en perfumes y para embalsamar. Fue regalo de los magos y se usó en la sepultura de Jesús.",
-  "r": [
-   "Mt 2:11",
-   "Jn 19:39"
+  "termino": "Pecado",
+  "definicion": "Todo lo que falta a la voluntad de Dios: desobedecer su ley, en hechos, palabras o pensamientos. Separa de Dios, y su paga es muerte, pero Dios ofrece perdón en Cristo.",
+  "referencias": [
+   "ROM.3.23",
+   "ROM.6.23",
+   "1JN.1.9",
+   "1JN.3.4"
   ]
  },
  {
-  "t": "Moisés",
-  "c": "Personaje",
-  "d": "Gran líder y profeta de Israel. Criado en la corte del faraón, Dios lo llamó desde la zarza ardiente para sacar a su pueblo de Egipto. Recibió la ley en el monte Sinaí y guió a Israel cuarenta años por el desierto.",
-  "r": [
-   "Éx 2:10",
-   "Éx 3:1-10",
-   "Éx 14:21-22",
-   "Éx 20:1-17",
-   "Dt 34:10"
+  "termino": "Pentecostés",
+  "definicion": "Fiesta judía cincuenta días después de la Pascua, también llamada fiesta de las semanas. En ese día descendió el Espíritu Santo sobre los discípulos.",
+  "referencias": [
+   "LEV.23.16",
+   "ACT.2.1"
   ]
  },
  {
-  "t": "Monte de los Olivos",
-  "c": "Lugar",
-  "d": "Colina al este de Jerusalén. Jesús enseñó allí sobre el fin de los tiempos y desde allí ascendió al cielo.",
-  "r": [
-   "Mt 24:3",
-   "Lc 22:39",
-   "Hch 1:9-12"
-  ],
-  "a": [
-   "Olivos"
+  "termino": "Profeta",
+  "definicion": "Persona llamada por Dios para hablar en su nombre: anunciar su voluntad, llamar al arrepentimiento y, a veces, predecir el futuro.",
+  "referencias": [
+   "DEU.18.18",
+   "JER.1.5",
+   "AMO.3.7"
   ]
  },
  {
-  "t": "Nazaret",
-  "c": "Lugar",
-  "d": "Pequeña aldea de Galilea donde vivían María y José y donde Jesús se crió; por eso lo llamaban «Jesús nazareno».",
-  "r": [
-   "Lc 1:26-27",
-   "Lc 2:39-40",
-   "Jn 1:46"
-  ],
-  "a": [
-   "nazareno"
+  "termino": "Propiciación",
+  "definicion": "Sacrificio que satisface la justicia de Dios y quita su ira contra el pecado. Cristo es la propiciación por nuestros pecados.",
+  "referencias": [
+   "ROM.3.25",
+   "1JN.2.2",
+   "1JN.4.10"
   ]
  },
  {
-  "t": "Nehemías",
-  "c": "Personaje",
-  "d": "Copero del rey de Persia que volvió a Jerusalén para reconstruir sus muros. Con oración y trabajo los terminó en cincuenta y dos días, a pesar de la oposición.",
-  "r": [
-   "Neh 1:4",
-   "Neh 2:17-18",
-   "Neh 6:15"
+  "termino": "Redención",
+  "definicion": "Liberación mediante el pago de un precio, como el rescate de un esclavo. Cristo nos redimió con su sangre.",
+  "referencias": [
+   "EXO.6.6",
+   "EPH.1.7",
+   "1PE.1.18"
   ]
  },
  {
-  "t": "Nicodemo",
-  "c": "Personaje",
-  "d": "Fariseo y principal de los judíos que visitó a Jesús de noche. Jesús le enseñó que hay que nacer de nuevo. Después ayudó a sepultar el cuerpo de Jesús.",
-  "r": [
-   "Jn 3:1-8",
-   "Jn 19:39"
+  "termino": "Reino de Dios",
+  "definicion": "El gobierno de Dios como rey. Jesús anunció que se había acercado; se recibe con fe ahora y se manifestará plenamente cuando él vuelva. Mateo lo llama también reino de los cielos.",
+  "referencias": [
+   "MRK.1.15",
+   "MAT.6.33",
+   "LUK.17.21"
   ]
  },
  {
-  "t": "Noé",
-  "c": "Personaje",
-  "d": "Hombre justo que halló gracia ante Dios en una generación corrompida. Por mandato divino construyó el arca y se salvó del diluvio con su familia y los animales. Dios hizo pacto con él y puso el arco iris como señal.",
-  "r": [
-   "Gn 6:8-9",
-   "Gn 7:1",
-   "Gn 9:12-16",
-   "He 11:7"
+  "termino": "Resurrección",
+  "definicion": "Volver a la vida después de la muerte. Jesús resucitó al tercer día y es las primicias de la resurrección de los creyentes.",
+  "referencias": [
+   "MAT.28.6",
+   "JHN.11.25",
+   "1CO.15.20"
   ]
  },
  {
-  "t": "Nínive",
-  "c": "Lugar",
-  "d": "Capital del imperio asirio. Jonás predicó allí y la ciudad se arrepintió; más tarde el profeta Nahúm anunció su caída.",
-  "r": [
-   "Jon 3:2-5",
-   "Nah 1:1"
+  "termino": "Sábado",
+  "definicion": "Séptimo día de la semana, día de reposo consagrado a Dios según el cuarto mandamiento, en memoria de la creación y de la liberación de Egipto.",
+  "referencias": [
+   "GEN.2.3",
+   "EXO.20.8",
+   "MRK.2.27"
   ]
  },
  {
-  "t": "Oración",
-  "c": "Concepto",
-  "d": "Hablar con Dios: alabar, dar gracias, confesar y pedir. Jesús enseñó el Padre Nuestro y dijo que se ore sin desmayar.",
-  "r": [
-   "Mt 6:6-13",
-   "Lc 18:1",
-   "Fil 4:6",
-   "Stg 5:16"
-  ],
-  "a": [
-   "orar",
-   "oraba",
-   "orad"
+  "termino": "Sacerdote",
+  "definicion": "Persona apartada para servir en el culto, ofrecer sacrificios e interceder por el pueblo. En Israel eran los descendientes de Aarón. Cristo es el gran sumo sacerdote.",
+  "referencias": [
+   "EXO.28.1",
+   "HEB.4.14",
+   "1PE.2.9"
   ]
  },
  {
-  "t": "Pablo",
-  "c": "Personaje",
-  "d": "Apóstol de los gentiles, antes llamado Saulo de Tarso. Fariseo que perseguía a la iglesia hasta que Jesús se le apareció en el camino a Damasco. Hizo viajes misioneros, fundó iglesias y escribió trece cartas del Nuevo Testamento.",
-  "r": [
-   "Hch 9:1-6",
-   "Hch 13:9",
-   "Fil 3:4-8",
-   "2Ti 4:7"
-  ],
-  "a": [
-   "Saulo"
+  "termino": "Sacrificio",
+  "definicion": "Ofrenda presentada a Dios, a menudo un animal, para adoración, gratitud o expiación. Todos señalaban al sacrificio único de Cristo.",
+  "referencias": [
+   "LEV.1.3",
+   "HEB.10.12",
+   "ROM.12.1"
   ]
  },
  {
-  "t": "Pacto",
-  "c": "Concepto",
-  "d": "Acuerdo solemne en que Dios se compromete con su pueblo y establece cómo vivir en esa relación. Hay pactos con Noé, Abraham, Moisés y David; Jeremías anunció un nuevo pacto, sellado con la sangre de Jesús.",
-  "r": [
-   "Gn 9:9-13",
-   "Gn 17:7",
-   "Jer 31:31-33",
-   "Lc 22:20",
-   "He 8:6"
-  ],
-  "a": [
-   "alianza"
+  "termino": "Saduceos",
+  "definicion": "Grupo judío ligado al templo y a los sacerdotes principales. No creían en la resurrección ni en los ángeles.",
+  "referencias": [
+   "MAT.22.23",
+   "ACT.23.8"
   ]
  },
  {
-  "t": "Parábola",
-  "c": "Objetos y costumbres",
-  "d": "Historia breve tomada de la vida diaria para enseñar una verdad espiritual. Jesús enseñó muchas, como la del sembrador, el hijo pródigo y el buen samaritano.",
-  "r": [
-   "Mt 13:3-9",
-   "Mt 13:34",
-   "Lc 15:11-32"
-  ],
-  "a": [
-   "parábolas"
+  "termino": "Salvación",
+  "definicion": "Rescate del pecado y sus consecuencias, que Dios da por gracia mediante la fe en Jesucristo.",
+  "referencias": [
+   "ACT.4.12",
+   "ROM.10.9",
+   "EPH.2.8"
   ]
  },
  {
-  "t": "Pascua",
-  "c": "Objetos y costumbres",
-  "d": "Fiesta que recuerda la noche en que Dios libró a Israel de Egipto: la sangre del cordero en las puertas hizo que el ángel pasara de largo. Jesús murió durante la Pascua y es nuestra Pascua.",
-  "r": [
-   "Éx 12:1-14",
-   "Lc 22:7-20",
-   "1Co 5:7"
+  "termino": "Samaritanos",
+  "definicion": "Habitantes de Samaria, de origen mezclado entre israelitas y otros pueblos. Judíos y samaritanos no se trataban. Jesús los incluyó en su mensaje.",
+  "referencias": [
+   "LUK.10.33",
+   "JHN.4.9"
   ]
  },
  {
-  "t": "Paz",
-  "c": "Concepto",
-  "d": "En hebreo «shalom»: bienestar completo. Es reconciliación con Dios por medio de Cristo y también la tranquilidad que él da en medio de las pruebas.",
-  "r": [
-   "Nm 6:26",
-   "Is 26:3",
-   "Jn 14:27",
-   "Ro 5:1",
-   "Fil 4:7"
+  "termino": "Santificación",
+  "definicion": "Obra de Dios que aparta a la persona para él y la va haciendo semejante a Cristo en su manera de vivir.",
+  "referencias": [
+   "1TH.4.3",
+   "JHN.17.17",
+   "HEB.12.14"
   ]
  },
  {
-  "t": "Pecado",
-  "c": "Concepto",
-  "d": "Todo lo que va contra la voluntad de Dios, en hechos, palabras o pensamientos; es errar al blanco. Todos han pecado, y la paga del pecado es muerte, pero Dios ofrece vida eterna en Cristo.",
-  "r": [
-   "Gn 3:6",
-   "Sal 51:1-4",
-   "Ro 3:23",
-   "Ro 6:23",
-   "1Jn 1:8-9"
-  ],
-  "a": [
-   "pecados",
-   "pecador",
-   "pecadores"
+  "termino": "Santo",
+  "definicion": "Apartado para Dios, puro y separado del pecado. Dios es santo, y llama a su pueblo a ser santo. En el Nuevo Testamento, «santos» son todos los creyentes.",
+  "referencias": [
+   "LEV.19.2",
+   "ISA.6.3",
+   "1PE.1.16"
   ]
  },
  {
-  "t": "Pedro",
-  "c": "Personaje",
-  "d": "Pescador de Galilea llamado Simón, al que Jesús llamó Pedro, «piedra». Fue líder de los doce: confesó que Jesús es el Cristo, lo negó tres veces y fue restaurado. Predicó en Pentecostés y escribió dos cartas.",
-  "r": [
-   "Mt 4:18-19",
-   "Mt 16:15-18",
-   "Lc 22:61-62",
-   "Jn 21:15-17",
-   "Hch 2:14"
-  ],
-  "a": [
-   "Simón Pedro",
-   "Cefas"
+  "termino": "Satanás",
+  "definicion": "«Adversario». Ser espiritual rebelde que se opone a Dios y acusa y tienta a las personas. También se le llama diablo. Fue vencido por Cristo en la cruz.",
+  "referencias": [
+   "JOB.1.6",
+   "MAT.4.10",
+   "REV.12.9"
   ]
  },
  {
-  "t": "Pentecostés",
-  "c": "Objetos y costumbres",
-  "d": "Fiesta judía de la cosecha, cincuenta días después de la Pascua. En ese día el Espíritu Santo descendió sobre los discípulos y nació la iglesia.",
-  "r": [
-   "Lv 23:15-16",
-   "Hch 2:1-4",
-   "Hch 2:41"
+  "termino": "Selah",
+  "definicion": "Palabra hebrea que aparece en Salmos y Habacuc, de significado incierto. Probablemente indicaba una pausa musical o un momento para reflexionar.",
+  "referencias": [
+   "PSA.3.2",
+   "HAB.3.3"
   ]
  },
  {
-  "t": "Perdón",
-  "c": "Concepto",
-  "d": "Acción de Dios que cancela la deuda del pecado y restaura la relación. Jesús enseñó a perdonar a los demás como Dios nos perdona.",
-  "r": [
-   "Sal 103:12",
-   "Mt 6:12-15",
-   "Ef 4:32",
-   "1Jn 1:9"
-  ],
-  "a": [
-   "perdonar",
-   "perdonados"
+  "termino": "Sinaí",
+  "definicion": "Monte en el desierto donde Dios dio la ley a Moisés y estableció su pacto con Israel. También se le llama Horeb.",
+  "referencias": [
+   "EXO.19.20",
+   "EXO.31.18"
   ]
  },
  {
-  "t": "Pilato",
-  "c": "Personaje",
-  "d": "Poncio Pilato, gobernador romano de Judea. Reconoció que no hallaba delito en Jesús, pero cedió ante la multitud y ordenó su crucifixión.",
-  "r": [
-   "Mt 27:11-26",
-   "Jn 18:38",
-   "Jn 19:19"
-  ],
-  "a": [
-   "Poncio Pilato"
+  "termino": "Sion",
+  "definicion": "Uno de los montes de Jerusalén, la fortaleza que tomó David. En la poesía y la profecía representa a Jerusalén y al pueblo de Dios.",
+  "referencias": [
+   "2SA.5.7",
+   "PSA.48.2",
+   "HEB.12.22"
   ]
  },
- {
-  "t": "Primogénito",
-  "c": "Objetos y costumbres",
-  "d": "El hijo mayor, que recibía doble herencia y era consagrado a Dios. Cristo es llamado el primogénito de toda creación y de entre los muertos.",
-  "r": [
-   "Éx 13:2",
-   "Gn 25:31-34",
-   "Col 1:15-18"
-  ],
-  "a": [
-   "primogenitura"
+ {
+  "termino": "Tabernáculo",
+  "definicion": "Santuario portátil, en forma de tienda, que Israel llevó por el desierto. Allí Dios manifestaba su presencia. Tenía el Lugar Santo y el Lugar Santísimo.",
+  "referencias": [
+   "EXO.25.8",
+   "EXO.40.34",
+   "HEB.9.11"
   ]
- },
- {
-  "t": "Profeta",
-  "c": "Concepto",
-  "d": "Persona llamada por Dios para hablar en su nombre: anuncia su voluntad, llama al arrepentimiento y a veces predice el futuro.",
-  "r": [
-   "Dt 18:18",
-   "Jer 1:9",
-   "Am 3:7",
-   "He 1:1-2"
-  ],
-  "a": [
-   "profetas",
-   "profecía"
-  ]
- },
- {
-  "t": "Publicanos",
-  "c": "Pueblos y grupos",
-  "d": "Cobradores de impuestos para Roma, mal vistos por los judíos por colaborar con el imperio y abusar de los cobros. Jesús comía con ellos y llamó a varios, como Mateo y Zaqueo.",
-  "r": [
-   "Mt 9:10-11",
-   "Lc 18:10-14",
-   "Lc 19:2"
-  ],
-  "a": [
-   "publicano"
+ },
+ {
+  "termino": "Templo",
+  "definicion": "Casa de Dios en Jerusalén. El primero lo edificó Salomón y fue destruido por Babilonia; el segundo fue reconstruido después del exilio. El creyente es llamado templo del Espíritu Santo.",
+  "referencias": [
+   "1KI.6.1",
+   "EZR.6.15",
+   "1CO.6.19"
   ]
  },
  {
-  "t": "Querubín",
-  "c": "Objetos y costumbres",
-  "d": "Ser celestial asociado con la presencia y la santidad de Dios. Guardaban el camino al árbol de la vida y adornaban el arca del pacto.",
-  "r": [
-   "Gn 3:24",
-   "Éx 25:18-20",
-   "Ez 10:1-5"
-  ],
-  "a": [
-   "querubines"
-  ]
- },
- {
-  "t": "Rahab",
-  "c": "Personaje",
-  "d": "Mujer de Jericó que escondió a los espías de Israel. Por su fe se salvó con su familia y aparece en la genealogía de Jesús.",
-  "r": [
-   "Jos 2:1-14",
-   "Jos 6:25",
-   "He 11:31",
-   "Mt 1:5"
-  ]
- },
- {
-  "t": "Rebeca",
-  "c": "Personaje",
-  "d": "Esposa de Isaac y madre de Esaú y Jacob. Dios la eligió por medio de la oración del siervo de Abraham junto al pozo.",
-  "r": [
-   "Gn 24:12-27",
-   "Gn 25:21-23"
-  ]
- },
- {
-  "t": "Redención",
-  "c": "Concepto",
-  "d": "Rescate o liberación pagando un precio. Cristo nos redimió con su sangre de la esclavitud del pecado.",
-  "r": [
-   "Éx 6:6",
-   "Ef 1:7",
-   "1P 1:18-19"
-  ],
-  "a": [
-   "redentor",
-   "redimir",
-   "redimidos"
-  ]
- },
- {
-  "t": "Reino de Dios",
-  "c": "Concepto",
-  "d": "El reinado de Dios sobre todas las cosas, que Jesús anunció y trajo. Ya está presente en él y en quienes lo siguen, y será completo cuando él vuelva. Mateo lo llama también reino de los cielos.",
-  "r": [
-   "Mr 1:15",
-   "Mt 6:10",
-   "Lc 17:20-21",
-   "Ro 14:17"
-  ],
-  "a": [
-   "reino de los cielos"
-  ]
- },
- {
-  "t": "Resurrección",
-  "c": "Concepto",
-  "d": "Volver a la vida después de la muerte. Jesús resucitó al tercer día con un cuerpo glorificado, y su resurrección garantiza la de los que creen en él.",
-  "r": [
-   "Jn 11:25",
-   "Mt 28:5-7",
-   "1Co 15:3-8",
-   "1Co 15:20-22"
-  ],
-  "a": [
-   "resucitó",
-   "resucitado",
-   "resucitar"
-  ]
- },
+  "termino": "Tentación",
+  "definicion": "Prueba o incitación a pecar. Jesús fue tentado en el desierto y venció con la Palabra. Dios da la salida para poder resistir.",
+  "referencias": [
+   "MAT.4.1",
+   "1CO.10.13",
+   "JAS.1.13"
+  ]
+ },
  {
-  "t": "Roma",
-  "c": "Lugar",
-  "d": "Capital del imperio que gobernaba el mundo del Nuevo Testamento. Pablo escribió a la iglesia de allí y llegó a la ciudad como prisionero.",
-  "r": [
-   "Hch 28:16",
-   "Ro 1:7"
-  ],
-  "a": [
-   "romanos"
-  ]
- },
- {
-  "t": "Rut",
-  "c": "Personaje",
-  "d": "Mujer moabita que, viuda, se quedó con su suegra Noemí y adoptó al Dios de Israel. Se casó con Booz y fue bisabuela del rey David.",
-  "r": [
-   "Rt 1:16-17",
-   "Rt 4:13-17"
-  ]
- },
- {
-  "t": "Sacerdote",
-  "c": "Concepto",
-  "d": "Persona dedicada a servir a Dios en el templo, ofreciendo sacrificios e intercediendo por el pueblo. Jesús es el gran sumo sacerdote, y todos los creyentes forman un sacerdocio santo.",
-  "r": [
-   "Éx 28:1",
-   "He 4:14-16",
-   "1P 2:9"
-  ],
-  "a": [
-   "sacerdotes",
-   "sumo sacerdote",
-   "sacerdocio"
+  "termino": "Trinidad",
+  "definicion": "Término (no bíblico) para la enseñanza bíblica de que hay un solo Dios en tres personas: Padre, Hijo y Espíritu Santo.",
+  "referencias": [
+   "MAT.28.19",
+   "2CO.13.14"
   ]
  },
  {
-  "t": "Sacrificio",
-  "c": "Concepto",
-  "d": "Ofrenda entregada a Dios, a menudo un animal, para adorar, dar gracias o expiar el pecado. Todos apuntaban al sacrificio único de Cristo.",
-  "r": [
-   "Lv 1:3-4",
-   "Sal 51:17",
-   "Ro 12:1",
-   "He 10:10-12"
-  ],
-  "a": [
-   "sacrificios",
-   "holocausto"
-  ]
- },
- {
-  "t": "Saduceos",
-  "c": "Pueblos y grupos",
-  "d": "Grupo judío de la clase sacerdotal que negaba la resurrección y la existencia de ángeles. Discutieron con Jesús sobre la resurrección.",
-  "r": [
-   "Mt 22:23-32",
-   "Hch 23:8"
-  ],
-  "a": [
-   "saduceo"
-  ]
- },
- {
-  "t": "Salomón",
-  "c": "Personaje",
-  "d": "Hijo de David y tercer rey de Israel. Pidió a Dios sabiduría y la recibió en abundancia; construyó el templo de Jerusalén. Se le atribuyen Proverbios, Eclesiastés y Cantares. Al final de su vida se desvió por sus muchas esposas.",
-  "r": [
-   "1R 3:5-12",
-   "1R 6:1",
-   "1R 11:4"
+  "termino": "Unción",
+  "definicion": "Acto de derramar aceite sobre alguien para apartarlo para un oficio, como reyes, sacerdotes y profetas. También indica la obra del Espíritu en el creyente.",
+  "referencias": [
+   "1SA.16.13",
+   "LUK.4.18",
+   "1JN.2.20"
   ]
  },
- {
-  "t": "Salvación",
-  "c": "Concepto",
-  "d": "La obra de Dios que rescata al ser humano del pecado y de la muerte y le da vida eterna. Es por gracia, por medio de la fe en Jesús.",
-  "r": [
-   "Éx 15:2",
-   "Hch 4:12",
-   "Ro 10:9-10",
-   "Ef 2:8-9"
-  ],
-  "a": [
-   "salvo",
-   "salvos",
-   "salvar"
-  ]
- },
- {
-  "t": "Salvador",
-  "c": "Concepto",
-  "d": "El que salva. En el Antiguo Testamento es título de Dios; en el Nuevo, de Jesús, cuyo nombre significa «el Señor salva».",
-  "r": [
-   "Is 43:11",
-   "Lc 2:11",
-   "1Jn 4:14"
-  ]
- },
- {
-  "t": "Samaria",
-  "c": "Lugar",
-  "d": "Ciudad y región entre Judea y Galilea, antigua capital del reino del norte. Sus habitantes, los samaritanos, eran despreciados por los judíos; Jesús habló con una mujer samaritana junto al pozo.",
-  "r": [
-   "1R 16:24",
-   "Jn 4:4-9",
-   "Hch 8:5"
-  ],
-  "a": [
-   "samaritano",
-   "samaritanos"
-  ]
- },
- {
-  "t": "Samaritanos",
-  "c": "Pueblos y grupos",
-  "d": "Habitantes de Samaria, de origen mezclado y con un culto propio en el monte Gerizim. Jesús los incluyó en su mensaje, como en la parábola del buen samaritano.",
-  "r": [
-   "Lc 10:30-37",
-   "Jn 4:9",
-   "Hch 8:25"
-  ]
- },
- {
-  "t": "Samuel",
-  "c": "Personaje",
-  "d": "Último juez y profeta de Israel, hijo de Ana. Dios lo llamó de niño en Silo. Ungió a Saúl y después a David como reyes.",
-  "r": [
-   "1S 3:1-10",
-   "1S 10:1",
-   "1S 16:13"
-  ]
- },
- {
-  "t": "Sanedrín",
-  "c": "Objetos y costumbres",
-  "d": "El concilio supremo de los judíos en Jerusalén, presidido por el sumo sacerdote. Juzgó a Jesús y después a los apóstoles y a Esteban.",
-  "r": [
-   "Mt 26:59",
-   "Hch 5:27-29",
-   "Hch 6:12"
-  ],
-  "a": [
-   "concilio"
-  ]
- },
- {
-  "t": "Sansón",
-  "c": "Personaje",
-  "d": "Juez de Israel nazareo desde su nacimiento, de fuerza extraordinaria. Dalila lo traicionó y los filisteos lo cegaron, pero en su muerte derribó el templo de Dagón.",
-  "r": [
-   "Jue 13:5",
-   "Jue 16:17-21",
-   "Jue 16:28-30"
-  ]
- },
- {
-  "t": "Santa Cena",
-  "c": "Objetos y costumbres",
-  "d": "Comida que Jesús compartió con sus discípulos la noche antes de morir, con pan y vino como señales de su cuerpo y su sangre. La iglesia la celebra en memoria de él hasta que vuelva.",
-  "r": [
-   "Mt 26:26-29",
-   "Lc 22:19-20",
-   "1Co 11:23-26"
-  ],
-  "a": [
-   "cena del Señor"
-  ]
- },
- {
-  "t": "Santidad",
-  "c": "Concepto",
-  "d": "Ser apartado para Dios y puro como él. Dios es santo, santo, santo, y llama a su pueblo a ser santo en toda su manera de vivir.",
-  "r": [
-   "Lv 19:2",
-   "Is 6:3",
-   "1P 1:15-16",
-   "He 12:14"
-  ],
-  "a": [
-   "santo",
-   "santos",
-   "santificación"
-  ]
- },
- {
-  "t": "Sara",
-  "c": "Personaje",
-  "d": "Esposa de Abraham, antes llamada Sarai. Estéril hasta la vejez, recibió por fe el hijo prometido, Isaac.",
-  "r": [
-   "Gn 17:15-16",
-   "Gn 21:1-2",
-   "He 11:11"
-  ],
-  "a": [
-   "Sarai"
-  ]
- },
- {
-  "t": "Satanás",
-  "c": "Personaje",
-  "d": "El adversario, enemigo de Dios y de los hombres; también llamado el diablo y la serpiente antigua. Tienta, engaña y acusa, pero fue vencido por Cristo en la cruz y será juzgado al final.",
-  "r": [
-   "Job 1:6-12",
-   "Mt 4:1-11",
-   "1P 5:8",
-   "Ap 20:10"
-  ],
-  "a": [
-   "diablo"
-  ]
- },
- {
-  "t": "Saúl",
-  "c": "Personaje",
-  "d": "Primer rey de Israel, de la tribu de Benjamín. Empezó bien, pero desobedeció a Dios y fue rechazado. Persiguió a David por envidia y murió en batalla contra los filisteos.",
-  "r": [
-   "1S 10:1",
-   "1S 15:22-23",
-   "1S 31:4"
-  ]
- },
- {
-  "t": "Serafín",
-  "c": "Objetos y costumbres",
-  "d": "Ser celestial que Isaías vio junto al trono de Dios, con seis alas, proclamando: «Santo, santo, santo».",
-  "r": [
-   "Is 6:1-7"
-  ],
-  "a": [
-   "serafines"
-  ]
- },
- {
-  "t": "Shofar",
-  "c": "Objetos y costumbres",
-  "d": "Trompeta hecha de cuerno de carnero, usada para convocar al pueblo, anunciar fiestas y en la guerra. Se tocó en la caída de Jericó.",
-  "r": [
-   "Jos 6:4-5",
-   "Sal 81:3"
-  ],
-  "a": [
-   "bocina",
-   "trompeta"
-  ]
- },
- {
-  "t": "Sinagoga",
-  "c": "Objetos y costumbres",
-  "d": "Lugar de reunión de los judíos para leer y explicar las Escrituras y orar. Jesús y Pablo enseñaron en muchas sinagogas.",
-  "r": [
-   "Lc 4:16-21",
-   "Hch 17:1-2"
-  ],
-  "a": [
-   "sinagogas"
-  ]
- },
- {
-  "t": "Sinaí",
-  "c": "Lugar",
-  "d": "Montaña del desierto donde Dios se reveló a Moisés y entregó la ley a Israel; también se le llama Horeb.",
-  "r": [
-   "Éx 19:16-20",
-   "Éx 31:18",
-   "1R 19:8"
-  ],
-  "a": [
-   "Horeb"
-  ]
- },
- {
-  "t": "Sion",
-  "c": "Lugar",
-  "d": "Monte de Jerusalén donde estaba la fortaleza de David. En los Salmos y los profetas el nombre representa la ciudad de Dios y a su pueblo.",
-  "r": [
-   "2S 5:7",
-   "Sal 48:1-2",
-   "He 12:22"
-  ]
- },
- {
-  "t": "Sodoma",
-  "c": "Lugar",
-  "d": "Ciudad de la llanura del Jordán, junto con Gomorra, destruida por fuego del cielo por su gran maldad. Lot y sus hijas escaparon.",
-  "r": [
-   "Gn 18:20-21",
-   "Gn 19:24-26"
-  ],
-  "a": [
-   "Gomorra"
-  ]
- },
- {
-  "t": "Sábado",
-  "c": "Objetos y costumbres",
-  "d": "Séptimo día de la semana, consagrado al descanso en memoria de la creación y la liberación de Egipto. Jesús enseñó que el sábado fue hecho para el hombre.",
-  "r": [
-   "Gn 2:2-3",
-   "Éx 20:8-11",
-   "Mr 2:27-28"
-  ],
-  "a": [
-   "día de reposo",
-   "reposo"
-  ]
- },
- {
-  "t": "Tabernáculo",
-  "c": "Objetos y costumbres",
-  "d": "Tienda portátil donde Dios habitaba en medio de Israel durante el desierto, construida según las instrucciones dadas a Moisés. Fue el antecedente del templo.",
-  "r": [
-   "Éx 25:8-9",
-   "Éx 40:34-35",
-   "He 9:1-5",
-   "Jn 1:14"
-  ],
-  "a": [
-   "tienda de reunión"
-  ]
- },
- {
-  "t": "Talento",
-  "c": "Objetos y costumbres",
-  "d": "Gran medida de peso y de dinero, equivalente a miles de denarios. Jesús la usó en la parábola de los talentos.",
-  "r": [
-   "Mt 25:14-30",
-   "Mt 18:24"
-  ],
-  "a": [
-   "talentos"
-  ]
- },
- {
-  "t": "Templo",
-  "c": "Concepto",
-  "d": "La casa de Dios en Jerusalén, construida por Salomón y reconstruida después del exilio, centro de la adoración de Israel. En el Nuevo Testamento, el cuerpo del creyente y la iglesia son templo del Espíritu Santo.",
-  "r": [
-   "1R 8:10-13",
-   "Jn 2:19-21",
-   "1Co 3:16",
-   "1Co 6:19"
-  ]
- },
- {
-  "t": "Tentación",
-  "c": "Concepto",
-  "d": "Prueba o incitación a pecar. Jesús fue tentado en todo pero sin pecado, y Dios da la salida para que podamos resistir.",
-  "r": [
-   "Mt 4:1-11",
-   "Mt 26:41",
-   "1Co 10:13",
-   "Stg 1:13-15"
-  ],
-  "a": [
-   "tentado",
-   "tentaciones"
-  ]
- },
- {
-  "t": "Timoteo",
-  "c": "Personaje",
-  "d": "Joven colaborador de Pablo, hijo de madre judía creyente y padre griego. Pablo le escribió dos cartas para animarlo en su servicio en Éfeso.",
-  "r": [
-   "Hch 16:1-3",
-   "1Ti 4:12",
-   "2Ti 1:5"
-  ]
- },
- {
-  "t": "Tomás",
-  "c": "Personaje",
-  "d": "Uno de los doce apóstoles, llamado Dídimo («gemelo»). Dudó de la resurrección hasta ver a Jesús, y entonces confesó: «¡Señor mío, y Dios mío!».",
-  "r": [
-   "Jn 11:16",
-   "Jn 20:24-29"
-  ],
-  "a": [
-   "Dídimo"
-  ]
- },
- {
-  "t": "Trinidad",
-  "c": "Concepto",
-  "d": "Palabra que resume la enseñanza bíblica de que hay un solo Dios que existe eternamente en tres personas: el Padre, el Hijo y el Espíritu Santo. La palabra no aparece en la Biblia, pero sí la verdad que expresa.",
-  "r": [
-   "Mt 3:16-17",
-   "Mt 28:19",
-   "2Co 13:14"
-  ]
- },
- {
-  "t": "Ungir",
-  "c": "Concepto",
-  "d": "Derramar aceite sobre alguien para consagrarlo a un servicio, como reyes, sacerdotes y profetas. También se ungía a los enfermos.",
-  "r": [
-   "1S 16:13",
-   "Sal 23:5",
-   "Stg 5:14"
-  ],
-  "a": [
-   "ungido",
-   "unción"
-  ]
- },
- {
-  "t": "Vida eterna",
-  "c": "Concepto",
-  "d": "La vida plena que Dios da a quien cree en Jesús: comienza ahora, al conocer a Dios, y no termina con la muerte.",
-  "r": [
-   "Jn 3:16",
-   "Jn 17:3",
-   "Ro 6:23",
-   "1Jn 5:11-12"
-  ]
- },
- {
-  "t": "Zaqueo",
-  "c": "Personaje",
-  "d": "Jefe de los cobradores de impuestos en Jericó, rico y bajo de estatura. Subió a un árbol para ver a Jesús, lo recibió en su casa y devolvió lo que había robado.",
-  "r": [
-   "Lc 19:1-10"
-  ]
- },
- {
-  "t": "Ángel",
-  "c": "Concepto",
-  "d": "Ser espiritual creado por Dios para servirle y llevar sus mensajes. Los ángeles adoran a Dios y ayudan a los que heredarán la salvación.",
-  "r": [
-   "Sal 91:11",
-   "Lc 2:9-14",
-   "He 1:14"
-  ],
-  "a": [
-   "ángeles"
-  ]
- },
- {
-  "t": "Éfeso",
-  "c": "Lugar",
-  "d": "Importante ciudad de Asia Menor con el famoso templo de Diana. Pablo enseñó allí casi tres años; recibió una carta de él y uno de los mensajes del Apocalipsis.",
-  "r": [
-   "Hch 19:1-10",
-   "Ef 1:1",
-   "Ap 2:1-4"
+ {
+  "termino": "Zarza ardiente",
+  "definicion": "Arbusto que ardía sin consumirse, desde el cual Dios llamó a Moisés en el monte Horeb y le reveló su nombre.",
+  "referencias": [
+   "EXO.3.2",
+   "ACT.7.30"
   ]
  }
 ]

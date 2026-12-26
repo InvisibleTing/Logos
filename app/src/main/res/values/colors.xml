@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="noche_logos">#FF081333</color>
+    <color name="logos_night">#FF0B1024</color>
+    <color name="logos_navy">#FF1F2A44</color>
+    <color name="logos_gold">#FFE8C46A</color>
 </resources>
