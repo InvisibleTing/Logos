@@ -1,12 +1,13 @@
 name: Probar rama
 
-# Compila cualquier rama que no sea main, sin publicar nada. Sirve para revisar cambios grandes.
+# Compila cualquier rama que no sea main, la recorre en un teléfono virtual
+# y deja las capturas en la rama «capturas». No publica ningún Release.
 on:
   push:
-    branches-ignore: [ main ]
+    branches-ignore: [ main, capturas ]
 
 permissions:
-  contents: read
+  contents: write  # solo para dejar las capturas en la rama «capturas»
 
 jobs:
   probar:
@@ -27,3 +28,25 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease --stacktrace
           ls -la app/build/outputs/apk/release
+
+      - name: Permitir aceleración del emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Recorrer la app
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          script: adb install -r app/build/outputs/apk/release/app-release.apk && python3 tools/recorrido.py
+      - name: Guardar capturas en la rama «capturas»
+        if: always()
+        run: |
+          [ -d capturas ] || exit 0
+          cd capturas && git init -q -b capturas && git add . 
+          git -c user.name=logos-bot -c user.email=bot@users.noreply.github.com commit -qm "Capturas de ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" capturas
