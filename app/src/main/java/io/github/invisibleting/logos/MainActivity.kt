@@ -228,24 +228,25 @@ private fun MiniPlayer(state: AppState) {
     }
 }
 
-/** Al abrir: busca una versión nueva en GitHub y ofrece instalarla con sus novedades. */
+/** Al abrir y al volver a la app: busca una versión nueva en GitHub y ofrece instalarla con sus novedades. */
 @Composable
 private fun UpdateCheck() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var release by remember { mutableStateOf<Updater.Release?>(null) }
     var downloading by remember { mutableStateOf(false) }
     var progress by remember { mutableFloatStateOf(0f) }
+    val owner = androidx.compose.ui.platform.LocalLifecycleOwner.current
 
-    LaunchedEffect(Unit) {
-        if (!Prefs.autoUpdate) return@LaunchedEffect
-        val r = Updater.latest() ?: return@LaunchedEffect
-        if (Updater.isNewer(r.version) && r.apkUrl != null) release = r
+    androidx.compose.runtime.DisposableEffect(owner) {
+        val obs = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_START && Prefs.autoUpdate) scope.launch { Updater.check() }
+        }
+        owner.lifecycle.addObserver(obs)
+        onDispose { owner.lifecycle.removeObserver(obs) }
     }
-
-    val r = release ?: return
+    val r = Updater.offer ?: return
     AlertDialog(
-        onDismissRequest = { if (!downloading) release = null },
+        onDismissRequest = { if (!downloading) Updater.offer = null },
         title = { Text("Logos v${r.version} disponible") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
@@ -267,10 +268,10 @@ private fun UpdateCheck() {
                     downloading = false
                     if (file == null) toast(context, "No se pudo descargar la actualización.")
                     else if (!Updater.install(context, file)) toast(context, "Permite instalar apps de Logos y vuelve a tocar Actualizar.")
-                    else release = null
+                    else Updater.offer = null
                 }
             }) { Text(if (downloading) "Descargando…" else "Actualizar") }
         },
-        dismissButton = { TextButton(enabled = !downloading, onClick = { release = null }) { Text("Después") } }
+        dismissButton = { TextButton(enabled = !downloading, onClick = { Updater.offer = null }) { Text("Después") } }
     )
 }

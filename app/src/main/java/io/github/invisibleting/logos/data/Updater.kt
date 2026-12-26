@@ -19,10 +19,30 @@ object Updater {
 
     data class Release(val version: String, val notes: String, val apkUrl: String?, val pageUrl: String)
 
+    /** Versión nueva por ofrecer (la pantalla principal muestra el aviso cuando no es null). */
+    var offer by androidx.compose.runtime.mutableStateOf<Release?>(null)
+    @Volatile private var lastCheck = 0L
+
+    /**
+     * Busca versión nueva. Al volver a la app se revisa como mucho cada 30 minutos;
+     * con [force] (botón de Ajustes) siempre. Devuelve la última versión encontrada o null si falló.
+     */
+    suspend fun check(force: Boolean = false): Release? {
+        val now = System.currentTimeMillis()
+        if (!force && now - lastCheck < 30 * 60_000L) return null
+        lastCheck = now
+        val r = latest() ?: return null
+        if (isNewer(r.version) && r.apkUrl != null) offer = r
+        return r
+    }
+
     suspend fun latest(): Release? = withContext(Dispatchers.IO) {
         runCatching {
             val c = URL("https://api.github.com/repos/$REPO/releases/latest").openConnection() as HttpURLConnection
             c.setRequestProperty("Accept", "application/vnd.github+json")
+            c.setRequestProperty("User-Agent", "Logos-Android")
+            c.useCaches = false
+            if (c.responseCode != 200) error("GitHub respondió ${c.responseCode}")
             c.connectTimeout = 10_000
             c.readTimeout = 15_000
             val body = c.inputStream.bufferedReader().use { it.readText() }

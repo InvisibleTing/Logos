@@ -206,15 +206,12 @@ fun SettingsScreen(state: AppState) {
                 OutlinedButton(enabled = !checking, modifier = Modifier.fillMaxWidth(), onClick = {
                     checking = true
                     scope.launch {
-                        val r = Updater.latest()
+                        val r = Updater.check(force = true)
                         checking = false
                         when {
-                            r == null -> toast(context, "No se pudo consultar GitHub.")
-                            Updater.isNewer(r.version) -> {
-                                toast(context, "Hay una versión nueva: ${r.version}. Se ofrecerá al volver a abrir la app.")
-                                Prefs.autoUpdate = true; auto = true
-                            }
-                            else -> toast(context, "Ya tienes la última versión.")
+                            r == null -> toast(context, "No se pudo consultar GitHub. Revisa tu conexión.")
+                            Updater.isNewer(r.version) -> state.showSettings = false   // aparece el aviso para actualizar
+                            else -> toast(context, "Ya tienes la última versión (${r.version}).")
                         }
                     }
                 }) { Text(if (checking) "Buscando…" else "Buscar actualización ahora") }
