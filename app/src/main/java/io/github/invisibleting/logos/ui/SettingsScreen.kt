@@ -76,6 +76,7 @@ fun SettingsScreen(state: AppState) {
     var auto by remember { mutableStateOf(Prefs.autoUpdate) }
     var checking by remember { mutableStateOf(false) }
     var showCredits by remember { mutableStateOf(false) }
+    var voiceSheet by remember { mutableStateOf(false) }
 
     LaunchedEffect(state.rev) { dictCount = withContext(Dispatchers.IO) { Bible.dictCount() } }
 
@@ -94,10 +95,11 @@ fun SettingsScreen(state: AppState) {
         }
     }
 
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding().navigationBarsPadding()) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { state.showSettings = false }) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Volver") }
-            Text("Ajustes", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+            Text("Ajustes", style = Type.Page, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f))
+            DayNightButton(state)
         }
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
             GroupTitle("Apariencia")
@@ -139,6 +141,28 @@ fun SettingsScreen(state: AppState) {
                 SwitchRow("Animación de entrada", "Al abrir desde el ícono. Tócala para saltarla.", intro) {
                     intro = it; Prefs.intro = it
                 }
+            }
+
+            GroupTitle("Fondo y cristal")
+            SectionCard {
+                SwitchRow("Fondo con luz", "Cielo azul marino con luz dorada detrás de las pantallas (crema de día).", Live.on) { Live.putOn(it) }
+                if (Live.on) {
+                    SwitchRow("Destellos y luz en movimiento", "Estrellas que brillan y motas de luz que suben.", Live.move) { Live.putMove(it) }
+                    SwitchRow("Moverse al inclinar", "El fondo se desplaza un poco al inclinar el teléfono.", Live.tilt) { Live.putTilt(it) }
+                    SwitchRow(
+                        "Cristal líquido",
+                        if (Live.liquidAvailable) "Las tarjetas difuminan y curvan el fondo, con el canto iluminado." else "Necesita Android 13 o más nuevo.",
+                        Live.liquid && Live.liquidAvailable
+                    ) { if (Live.liquidAvailable) Live.putLiquid(it) }
+                }
+            }
+
+            GroupTitle("Lectura en voz alta")
+            SectionCard {
+                Text("Escucha cualquier capítulo con la voz del teléfono, con temporizador y controles en la notificación.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.height(10.dp))
+                OutlinedButton(onClick = { voiceSheet = true }, modifier = Modifier.fillMaxWidth()) { Text("Voz, velocidad y temporizador") }
             }
 
             GroupTitle("Biblias")
@@ -208,6 +232,8 @@ fun SettingsScreen(state: AppState) {
         }
     }
 
+    if (voiceSheet) androidx.compose.material3.ModalBottomSheet(onDismissRequest = { voiceSheet = false }) { VoiceSettings() }
+
     deleting?.let { v ->
         AlertDialog(
             onDismissRequest = { deleting = null },
@@ -235,6 +261,9 @@ fun SettingsScreen(state: AppState) {
                     Text("Logos ${BuildConfig.VERSION_NAME} · app libre y gratuita (MIT) de InvisibleTing.")
                     Text("Formato de datos: bible-data-es-spa de mrk214 (MIT).")
                     Text("Diccionario inicial: redactado para Logos.")
+                    Text("Cristal líquido: biblioteca backdrop de Kyant0 (Apache 2.0).")
+                    Text("Letras: EB Garamond, Pinyon Script y Montserrat (SIL OFL).")
+                    Text("Fondo vivo, modo audio y constelaciones: traídos de Shorekeeper.")
                     Text("Derechos de cada versión:", fontWeight = FontWeight.Bold)
                     state.versions.forEach { Text("${it.abbr}: ${it.copyright.ifBlank { "—" }}", style = MaterialTheme.typography.bodySmall) }
                 }

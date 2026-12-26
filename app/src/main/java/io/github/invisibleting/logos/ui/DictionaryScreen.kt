@@ -59,9 +59,9 @@ fun DictionaryScreen(state: AppState) {
         }
     }
 
-    Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Text("Diccionario bíblico", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = 20.dp, top = 16.dp, bottom = 8.dp))
+    Column(Modifier.fillMaxSize()) {
+        ScreenHeader("Diccionario", "Términos bíblicos", state)
+        Spacer(Modifier.height(8.dp))
         OutlinedTextField(
             value = state.dictQuery,
             onValueChange = { state.dictQuery = it },

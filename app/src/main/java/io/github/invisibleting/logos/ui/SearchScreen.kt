@@ -65,9 +65,9 @@ fun SearchScreen(state: AppState) {
         busy = false
     }
 
-    Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Text("Buscar", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = 20.dp, top = 16.dp, bottom = 8.dp))
+    Column(Modifier.fillMaxSize()) {
+        ScreenHeader("Buscar", "En toda la Biblia", state)
+        Spacer(Modifier.height(8.dp))
         if (state.versions.isEmpty()) {
             EmptyState("Aún no hay Biblias", "Importa tus Biblias para buscar palabras y frases.", "Importar Biblias", importFlow.launch)
             return@Column
@@ -105,18 +105,18 @@ fun SearchScreen(state: AppState) {
                     style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary,
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)
                 )
-                LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
+                LazyColumn(contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 24.dp), modifier = Modifier.padding(top = 4.dp)) {
                     itemsIndexed(list, key = { i, _ -> i }) { _, h ->
                         Column(
-                            Modifier.fillMaxWidth().clickable { state.openReader(h.book, h.chapter, h.verse) }
-                                .padding(horizontal = 20.dp, vertical = 12.dp)
+                            Modifier.fillMaxWidth().padding(vertical = 4.dp).glass(corner = 16)
+                                .clickable { state.openReader(h.book, h.chapter, h.verse) }
+                                .padding(horizontal = 16.dp, vertical = 12.dp)
                         ) {
                             Text("${h.bookName} ${h.chapter}:${h.verse}", fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary)
                             Spacer(Modifier.height(2.dp))
                             Text(h.text.replace('\n', ' '), fontFamily = Serif, maxLines = 4, overflow = TextOverflow.Ellipsis)
                         }
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
                     }
                 }
             }

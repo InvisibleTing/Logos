@@ -8,6 +8,8 @@ Biblia sin conexión con diccionario bíblico, para Android. Gratis y de código
 - Diccionario bíblico incluido, enlazado con los versículos.
 - Subrayados de colores, notas y versículo del día.
 - Compara un versículo en todas tus versiones.
+- Escucha la Biblia con la voz del teléfono, con la pantalla «Escuchando» y la vista de constelaciones.
+- Cristal líquido y fondo con luz, en modo día o noche.
 
 ## Las Biblias
 Logos **no trae textos bíblicos dentro de la app**: la mayoría de las traducciones modernas tienen derechos de autor.
@@ -29,3 +31,5 @@ En la sección **Releases** está el APK de cada versión. La app avisa sola cua
 
 ## Licencia
 MIT. Formato de datos: bible-data-es-spa (MIT, mrk214).
+Cristal líquido: backdrop de Kyant0 (Apache 2.0, ver third_party/NOTICE-backdrop.txt).
+Letras: EB Garamond, Pinyon Script y Montserrat (SIL OFL, ver third_party/).

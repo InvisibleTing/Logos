@@ -10,9 +10,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import io.github.invisibleting.logos.R
 
 /**
  * Temas como datos (Quetzal Design System): cada paleta cambia solo los colores de marca;
@@ -28,7 +31,7 @@ data class Pal(
 
 val Palettes = listOf(
     Pal("logos", "Logos", Color(0xFF1F3A68), Color(0xFFE8C46A), Color(0xFFB38600), Color(0xFFF2C14E),
-        Color(0xFFFBF8F0), Color(0xFF0B1024), Color(0xFF151C3A), Color(0xFFDDD5C0), Color(0xFF2B3566)),
+        Color(0xFFFBF8F0), Color(0xFF070B1C), Color(0xFF141B38), Color(0xFFDDD5C0), Color(0xFF2B3566)),
     Pal("quetzal", "Quetzal", Color(0xFF0E8A75), Color(0xFF4FD8B0), Color(0xFFB38600), Color(0xFFF2C14E),
         Color(0xFFF2FBF8), Color(0xFF080722), Color(0xFF121040), Color(0xFFBFDDD6), Color(0xFF2D2F78)),
     Pal("sepia", "Sepia", Color(0xFF8A5A2B), Color(0xFFD9B98C), Color(0xFF9C6B30), Color(0xFFE0B97A),
@@ -83,24 +86,59 @@ fun scheme(p: Pal, dark: Boolean): ColorScheme = if (dark) {
     )
 }
 
-val Serif = FontFamily.Serif
+/*
+ * Letras libres (SIL OFL), las mismas de Shorekeeper:
+ * EB Garamond para títulos y para leer, Pinyon Script para el nombre de cada pantalla,
+ * Montserrat en mayúsculas espaciadas para etiquetas.
+ */
+private fun face(resId: Int, weight: Int, italic: Boolean = false) =
+    Font(resId, FontWeight(weight), if (italic) FontStyle.Italic else FontStyle.Normal)
+
+val Garamond = FontFamily(
+    face(R.font.eb_garamond_400, 400), face(R.font.eb_garamond_500, 500), face(R.font.eb_garamond_600, 600),
+    face(R.font.eb_garamond_700, 700), face(R.font.eb_garamond_italic_400, 400, true), face(R.font.eb_garamond_italic_500, 500, true)
+)
+val Script = FontFamily(Font(R.font.pinyon_script, FontWeight.Normal))
+val Grotesk = FontFamily(face(R.font.montserrat_400, 400), face(R.font.montserrat_500, 500), face(R.font.montserrat_600, 600))
+
+/** Letra para leer la Biblia y para los títulos. */
+val Serif = Garamond
 
 private val base = Typography()
 val LogosType = Typography(
-    displaySmall = base.displaySmall.copy(fontFamily = Serif, fontWeight = FontWeight.Bold),
-    headlineMedium = base.headlineMedium.copy(fontFamily = Serif, fontWeight = FontWeight.Bold),
-    headlineSmall = base.headlineSmall.copy(fontFamily = Serif, fontWeight = FontWeight.Bold),
-    titleLarge = base.titleLarge.copy(fontFamily = Serif, fontWeight = FontWeight.Bold),
-    titleMedium = base.titleMedium.copy(fontFamily = Serif, fontWeight = FontWeight.Bold),
+    displayLarge = base.displayLarge.copy(fontFamily = Garamond),
+    displayMedium = base.displayMedium.copy(fontFamily = Garamond),
+    displaySmall = base.displaySmall.copy(fontFamily = Garamond, fontWeight = FontWeight.Medium),
+    headlineLarge = base.headlineLarge.copy(fontFamily = Garamond, fontWeight = FontWeight.Medium),
+    headlineMedium = base.headlineMedium.copy(fontFamily = Garamond, fontWeight = FontWeight.Medium),
+    headlineSmall = base.headlineSmall.copy(fontFamily = Garamond, fontWeight = FontWeight.Medium),
+    titleLarge = base.titleLarge.copy(fontFamily = Garamond, fontWeight = FontWeight.SemiBold),
+    titleMedium = base.titleMedium.copy(fontFamily = Garamond, fontWeight = FontWeight.SemiBold),
+    labelLarge = base.labelLarge.copy(fontFamily = Grotesk, fontWeight = FontWeight.Medium),
+    labelMedium = base.labelMedium.copy(fontFamily = Grotesk, fontWeight = FontWeight.Medium),
+    labelSmall = base.labelSmall.copy(fontFamily = Grotesk, fontWeight = FontWeight.Medium),
 )
 
+/** Estilos con nombre propio. */
+object Type {
+    /** Nombre de la pantalla, grande y caligráfico: «Diccionario», «Notas». */
+    val Page = TextStyle(fontFamily = Script, fontSize = 44.sp, lineHeight = 50.sp)
+    /** Etiqueta pequeña en mayúsculas espaciadas. */
+    val Strap = TextStyle(fontFamily = Grotesk, fontWeight = FontWeight.Medium, fontSize = 10.sp, letterSpacing = 2.4.sp)
+}
+
 /** Encabezado de grupo: mayúsculas con 2 sp de tracking. */
-val GroupStyle = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
+val GroupStyle = TextStyle(fontFamily = Grotesk, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 2.4.sp)
+
+/** ¿Está en modo noche? */
+val LocalDark = androidx.compose.runtime.staticCompositionLocalOf { true }
 
 @Composable
 fun LogosTheme(mode: Int, paletteId: String, content: @Composable () -> Unit) {
     val dark = when (mode) { 1 -> false; 2 -> true; else -> isSystemInDarkTheme() }
-    MaterialTheme(colorScheme = scheme(palette(paletteId), dark), typography = LogosType, content = content)
+    androidx.compose.runtime.CompositionLocalProvider(LocalDark provides dark) {
+        MaterialTheme(colorScheme = scheme(palette(paletteId), dark), typography = LogosType, content = content)
+    }
 }
 
 /** Colores de subrayado (1..5). */

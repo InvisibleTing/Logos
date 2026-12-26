@@ -11,7 +11,22 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import io.github.invisibleting.logos.ui.ArtBackground
+import io.github.invisibleting.logos.ui.GlassScope
+import io.github.invisibleting.logos.ui.PlayerScreen
+import io.github.invisibleting.logos.ui.glass
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,6 +44,7 @@ import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -74,23 +90,34 @@ class LogosApplication : Application() {
         Prefs.init(this)
         CrashLog.install(this)
         Db.init(this)
+        io.github.invisibleting.logos.audio.Speech.init(this)
     }
 }
 
 class MainActivity : ComponentActivity() {
+    /** Se pidió abrir «Escuchando» (desde la notificación). */
+    private val openPlayer = androidx.compose.runtime.mutableIntStateOf(0)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         // La entrada solo aparece al abrir desde el ícono.
         val fromLauncher = savedInstanceState == null &&
             intent?.action == Intent.ACTION_MAIN && intent?.hasCategory(Intent.CATEGORY_LAUNCHER) == true
-        setContent { LogosRoot(showIntro = fromLauncher && Prefs.intro) }
+        if (intent?.getBooleanExtra("openPlayer", false) == true) openPlayer.intValue++
+        setContent { LogosRoot(showIntro = fromLauncher && Prefs.intro, openPlayer = openPlayer.intValue) }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.getBooleanExtra("openPlayer", false)) openPlayer.intValue++
     }
 }
 
 @Composable
-fun LogosRoot(showIntro: Boolean) {
+fun LogosRoot(showIntro: Boolean, openPlayer: Int = 0) {
     val state = remember { AppState() }
+    LaunchedEffect(openPlayer) { if (openPlayer > 0 && io.github.invisibleting.logos.audio.Speech.active) state.showPlayer = true }
     val importState by ImportJob.state.collectAsState()
     var intro by remember { mutableStateOf(showIntro) }
 
@@ -101,10 +128,17 @@ fun LogosRoot(showIntro: Boolean) {
     LaunchedEffect(importState.finished) { if (importState.finished > 0) state.refreshVersions() }
 
     LogosTheme(mode = state.themeMode, paletteId = state.palette) {
+        GlassScope {
         Box(Modifier.fillMaxSize()) {
+            ArtBackground()
             MainScaffold(state)
+            androidx.compose.animation.AnimatedVisibility(
+                state.showPlayer, enter = androidx.compose.animation.fadeIn(tween(300)) + androidx.compose.animation.slideInVertically(tween(350)) { it / 6 },
+                exit = androidx.compose.animation.fadeOut(tween(250))
+            ) { PlayerScreen(state) }
             if (!intro) UpdateCheck()
             if (intro) LogosIntro(onFinished = { intro = false })
+        }
         }
     }
 }
@@ -121,7 +155,7 @@ private val TABS = listOf(
 
 @Composable
 private fun MainScaffold(state: AppState) {
-    BackHandler(enabled = state.showSettings || state.tab != 0) {
+    BackHandler(enabled = !state.showPlayer && (state.showSettings || state.tab != 0)) {
         if (state.showSettings) state.showSettings = false else state.tab = 0
     }
     if (state.showSettings) {
@@ -129,21 +163,33 @@ private fun MainScaffold(state: AppState) {
         return
     }
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
         bottomBar = {
-            NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
-                TABS.forEachIndexed { i, t ->
-                    NavigationBarItem(
-                        selected = state.tab == i,
-                        onClick = { state.tab = i },
-                        icon = { Icon(t.icon, contentDescription = t.label) },
-                        label = { Text(t.label, maxLines = 1) }
-                    )
+            Column(Modifier.navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
+                MiniPlayer(state)
+                Row(
+                    Modifier.fillMaxWidth().glass(corner = 30, frost = 12).padding(horizontal = 4.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceAround
+                ) {
+                    TABS.forEachIndexed { i, t ->
+                        val on = state.tab == i
+                        Column(
+                            Modifier.weight(1f).clip(RoundedCornerShape(24.dp))
+                                .background(if (on) MaterialTheme.colorScheme.primary.copy(alpha = 0.16f) else androidx.compose.ui.graphics.Color.Transparent)
+                                .clickable { state.tab = i }.padding(vertical = 8.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Icon(t.icon, contentDescription = t.label,
+                                tint = if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(t.label, maxLines = 1, style = MaterialTheme.typography.labelSmall,
+                                color = if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
                 }
             }
         }
     ) { pad ->
-        Box(Modifier.fillMaxSize().padding(pad)) {
+        Box(Modifier.fillMaxSize().padding(bottom = pad.calculateBottomPadding())) {
             Crossfade(targetState = state.tab, animationSpec = tween(220), label = "tabs") { tab ->
                 when (tab) {
                     0 -> HomeScreen(state)
@@ -154,6 +200,31 @@ private fun MainScaffold(state: AppState) {
                 }
             }
         }
+    }
+}
+
+/** Barra pequeña mientras escucha: libro, versículo, pausa y abrir «Escuchando». */
+@Composable
+private fun MiniPlayer(state: AppState) {
+    val sp = io.github.invisibleting.logos.audio.Speech
+    if (!sp.active) return
+    Row(
+        Modifier.fillMaxWidth().padding(bottom = 8.dp).glass(corner = 26, frost = 12).clickable { state.showPlayer = true }
+            .padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(painterResource(R.drawable.ic_n_headphones), null, tint = MaterialTheme.colorScheme.secondary, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f)) {
+            Text(sp.title, style = MaterialTheme.typography.titleMedium, maxLines = 1)
+            val line = sp.current
+            Text(if (line == null || line.heading) sp.version else "Versículo ${line.label} · ${sp.version}",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+        }
+        IconButton(onClick = { sp.toggle() }) {
+            Icon(painterResource(if (sp.playing) R.drawable.ic_n_pause else R.drawable.ic_n_play), "Reproducir o pausar")
+        }
+        IconButton(onClick = { sp.stop() }) { Icon(painterResource(R.drawable.ic_n_stop), "Detener") }
     }
 }
 

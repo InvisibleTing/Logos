@@ -1,0 +1,4 @@
+Logos incluye, como código fuente en app/src/main/java/io/github/invisibleting/logos/glass/backdrop,
+la biblioteca «backdrop» v2.0.0 de Kyant0 (https://github.com/Kyant0/backdrop),
+Copyright 2025 Kyant0, bajo la Licencia Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+Cambios: paquete renombrado y escala de resolución del fondo para gastar menos.

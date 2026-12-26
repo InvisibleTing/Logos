@@ -13,6 +13,9 @@ import io.github.invisibleting.logos.data.VersionInfo
 class AppState {
     var tab by mutableIntStateOf(0)
     var showSettings by mutableStateOf(false)
+    /** Pantalla «Escuchando» y vista de constelaciones. */
+    var showPlayer by mutableStateOf(false)
+    var showFlight by mutableStateOf(false)
     var themeMode by mutableIntStateOf(Prefs.themeMode)
     var palette by mutableStateOf(Prefs.palette)
     var fontScale by mutableFloatStateOf(Prefs.fontScale)
@@ -25,6 +28,8 @@ class AppState {
     /** Sube cuando cambian subrayados, notas o datos, para recargar. */
     var rev by mutableIntStateOf(0)
     var dictQuery by mutableStateOf("")
+    /** Abrir el selector de libros en este grupo (Pentateuco, Evangelios…). */
+    var pickerGroup by mutableStateOf<String?>(null)
 
     fun refreshVersions() {
         versions = runCatching { Bible.versions() }.getOrDefault(emptyList())
@@ -47,6 +52,7 @@ class AppState {
         Prefs.book = book
         Prefs.chapter = chapter
         showSettings = false
+        showPlayer = false
         tab = 1
     }
 
@@ -56,6 +62,16 @@ class AppState {
         targetVerse = 0
         Prefs.book = book
         Prefs.chapter = chapter
+    }
+
+    /** Abre «Escuchando»; si no está leyendo, empieza por el capítulo indicado. */
+    fun listen(book: String = this.book, chapter: Int = this.chapter, verse: Int = 0) {
+        if (version.isBlank()) return
+        val audio = io.github.invisibleting.logos.audio.Speech
+        if (!audio.active || audio.book != book || audio.chapter != chapter || audio.version != version) {
+            audio.play(version, book, chapter, verse)
+        } else if (verse > 0) audio.seekVerse(verse)
+        showPlayer = true
     }
 
     fun openDictionary(term: String) {

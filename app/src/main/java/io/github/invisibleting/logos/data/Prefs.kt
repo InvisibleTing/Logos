@@ -52,4 +52,39 @@ object Prefs {
     var seenVersion: String
         get() = sp.getString("seen_version", "") ?: ""
         set(v) = sp.edit().putString("seen_version", v).apply()
+
+    // ── Fondo vivo y cristal ──
+    var liveBg: Boolean
+        get() = sp.getBoolean("live_bg", true)
+        set(v) = sp.edit().putBoolean("live_bg", v).apply()
+    var liveMove: Boolean
+        get() = sp.getBoolean("live_move", true)
+        set(v) = sp.edit().putBoolean("live_move", v).apply()
+    var liveTilt: Boolean
+        get() = sp.getBoolean("live_tilt", true)
+        set(v) = sp.edit().putBoolean("live_tilt", v).apply()
+    var liquid: Boolean
+        get() = sp.getBoolean("liquid", true)
+        set(v) = sp.edit().putBoolean("liquid", v).apply()
+
+    // ── Lectura en voz alta ──
+    var ttsRate: Float
+        get() = sp.getFloat("tts_rate", 1f)
+        set(v) = sp.edit().putFloat("tts_rate", v).apply()
+    /** -50..50 */
+    var ttsPitch: Int
+        get() = sp.getInt("tts_pitch", 0)
+        set(v) = sp.edit().putInt("tts_pitch", v).apply()
+    /** Al terminar un capítulo sigue con el siguiente. */
+    var ttsContinue: Boolean
+        get() = sp.getBoolean("tts_continue", true)
+        set(v) = sp.edit().putBoolean("tts_continue", v).apply()
+    /** Leer también los títulos de sección. */
+    var ttsHeadings: Boolean
+        get() = sp.getBoolean("tts_headings", true)
+        set(v) = sp.edit().putBoolean("tts_headings", v).apply()
+    /** Nombre de la voz elegida del teléfono ("" = la de fábrica en español). */
+    var ttsVoice: String
+        get() = sp.getString("tts_voice", "") ?: ""
+        set(v) = sp.edit().putString("tts_voice", v).apply()
 }

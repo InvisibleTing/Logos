@@ -9,7 +9,7 @@ plugins {
 
 // Versión de la app: cambia estos tres números en cada versión.
 val versionMajor = 0
-val versionMinor = 3
+val versionMinor = 4
 val versionPatch = 0
 
 val keystoreProps = Properties().apply {
@@ -23,7 +23,7 @@ android {
 
     defaultConfig {
         applicationId = "io.github.invisibleting.logos"
-        minSdk = 26
+        minSdk = 29
         targetSdk = 34
         versionCode = versionMajor * 1_000_000 + versionMinor * 10_000 + versionPatch * 100
         versionName = "$versionMajor.$versionMinor.$versionPatch"
@@ -90,4 +90,5 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    implementation("androidx.media:media:1.7.0")
 }

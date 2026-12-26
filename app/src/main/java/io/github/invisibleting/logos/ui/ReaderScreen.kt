@@ -58,10 +58,13 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -71,6 +74,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
@@ -108,6 +112,17 @@ fun ReaderScreen(state: AppState) {
     var sizeMenu by remember { mutableStateOf(false) }
     var versionMenu by remember { mutableStateOf(false) }
     val list = rememberLazyListState()
+    LaunchedEffect(state.pickerGroup) { if (state.pickerGroup != null) picker = true }
+    val audio = io.github.invisibleting.logos.audio.Speech
+    val speakingVerse = if (audio.active && audio.version == state.version && audio.book == state.book && audio.chapter == state.chapter)
+        audio.current?.verse ?: -1 else -1
+    LaunchedEffect(speakingVerse) {
+        if (speakingVerse > 0) {
+            val i = verses.indexOfFirst { speakingVerse in it.verse..it.verseEnd }
+            val visible = list.layoutInfo.visibleItemsInfo.map { it.index }
+            if (i >= 0 && (i + 1) !in visible.dropLast(1)) list.animateScrollToItem(i + 1)
+        }
+    }
 
     LaunchedEffect(state.version) {
         books = withContext(Dispatchers.IO) { Bible.books(state.version) }
@@ -135,7 +150,7 @@ fun ReaderScreen(state: AppState) {
         }
     }
 
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background.copy(alpha = if (Live.on) 0.78f else 1f))) {
         // Barra superior: libro y capítulo, versión, tamaño de letra.
         Row(
             Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 8.dp, vertical = 6.dp),
@@ -163,10 +178,17 @@ fun ReaderScreen(state: AppState) {
                     }
                 }
             }
+            IconButton(onClick = { state.listen(state.book, state.chapter) }) {
+                Icon(painterResource(io.github.invisibleting.logos.R.drawable.ic_n_headphones), "Escuchar este capítulo")
+            }
             Box {
                 IconButton(onClick = { sizeMenu = true }) { Icon(Icons.Outlined.FormatSize, "Tamaño de letra") }
                 DropdownMenu(expanded = sizeMenu, onDismissRequest = { sizeMenu = false }) {
                     Column(Modifier.padding(horizontal = 16.dp).width(240.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("Día o noche", style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+                            DayNightButton(state)
+                        }
                         Text("Tamaño de letra", style = MaterialTheme.typography.labelLarge)
                         Slider(
                             value = state.fontScale, valueRange = 0.8f..1.8f,
@@ -194,7 +216,7 @@ fun ReaderScreen(state: AppState) {
                     )
                 }
                 itemsIndexed(verses, key = { i, v -> "$i-${v.verse}" }) { _, v ->
-                    VerseRow(v, marks[v.verse], state.fontScale, selected?.verse == v.verse) { selected = v }
+                    VerseRow(v, marks[v.verse], state.fontScale, selected?.verse == v.verse, speakingVerse in v.verse..v.verseEnd) { selected = v }
                 }
                 item {
                     val copy = state.versions.firstOrNull { it.abbr == state.version }?.copyright.orEmpty()
@@ -218,8 +240,9 @@ fun ReaderScreen(state: AppState) {
         }
     }
 
-    if (picker) BookPicker(books, state.book, onDismiss = { picker = false }) { b, ch ->
+    if (picker) BookPicker(books, state.book, state.pickerGroup, onDismiss = { picker = false; state.pickerGroup = null }) { b, ch ->
         picker = false
+        state.pickerGroup = null
         state.goChapter(b, ch)
     }
 
@@ -241,7 +264,7 @@ fun ReaderScreen(state: AppState) {
 }
 
 @Composable
-private fun VerseRow(v: Verse, mark: Mark?, scale: Float, isSelected: Boolean, onClick: () -> Unit) {
+private fun VerseRow(v: Verse, mark: Mark?, scale: Float, isSelected: Boolean, speaking: Boolean, onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth()) {
         if (v.heading.isNotBlank()) {
@@ -257,6 +280,7 @@ private fun VerseRow(v: Verse, mark: Mark?, scale: Float, isSelected: Boolean, o
         }
         val bg = when {
             isSelected -> cs.primary.copy(alpha = 0.14f)
+            speaking -> cs.secondary.copy(alpha = 0.22f)
             mark != null && mark.color in 1..HighlightColors.size -> HighlightColors[mark.color - 1].copy(alpha = 0.32f)
             else -> Color.Transparent
         }
@@ -287,34 +311,59 @@ private fun VerseRow(v: Verse, mark: Mark?, scale: Float, isSelected: Boolean, o
     }
 }
 
+/**
+ * Elegir libro y capítulo (como en la primera versión): pestañas Antiguo / Nuevo Testamento,
+ * libros por grupo (Pentateuco, Históricos, Poéticos…) con su abreviatura, y luego el capítulo.
+ */
 @Composable
-private fun BookPicker(books: List<BookInfo>, current: String, onDismiss: () -> Unit, onPick: (String, Int) -> Unit) {
+private fun BookPicker(books: List<BookInfo>, current: String, group: String?, onDismiss: () -> Unit, onPick: (String, Int) -> Unit) {
     var book by remember { mutableStateOf<BookInfo?>(null) }
+    val startNt = if (group != null) Bible.GROUP.entries.firstOrNull { it.value == group }?.key in Bible.NT else current in Bible.NT
+    var tab by remember { mutableIntStateOf(if (startNt) 1 else 0) }
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val cs = MaterialTheme.colorScheme
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet) {
         val b = book
         if (b == null) {
-            val ot = books.filter { it.usfm !in Bible.NT }
-            val nt = books.filter { it.usfm in Bible.NT }
+            TabRow(selectedTabIndex = tab, containerColor = androidx.compose.ui.graphics.Color.Transparent) {
+                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Antiguo Testamento") })
+                Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Nuevo Testamento") })
+            }
+            val shown = books.filter { (it.usfm in Bible.NT) == (tab == 1) }
+            val groups = shown.groupBy { Bible.GROUP[it.usfm] ?: "Otros libros" }
+            val grid = androidx.compose.foundation.lazy.grid.rememberLazyGridState()
+            LaunchedEffect(group, tab) {
+                if (group != null) {
+                    var i = 0
+                    for ((g, list) in groups) { if (g == group) break; i += list.size + 1 }
+                    if (groups.containsKey(group)) grid.scrollToItem(i)
+                }
+            }
             LazyVerticalGrid(
-                columns = GridCells.Adaptive(104.dp),
-                contentPadding = PaddingValues(16.dp),
+                state = grid,
+                columns = GridCells.Adaptive(96.dp),
+                contentPadding = PaddingValues(14.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.heightIn(max = 640.dp)
             ) {
-                item(span = { GridItemSpan(maxLineSpan) }) { GroupTitle("Antiguo Testamento") }
-                items(ot, key = { "o" + it.usfm }) { BookCell(it, it.usfm == current) { book = it } }
-                item(span = { GridItemSpan(maxLineSpan) }) { GroupTitle("Nuevo Testamento") }
-                items(nt, key = { "n" + it.usfm }) { BookCell(it, it.usfm == current) { book = it } }
+                groups.forEach { (g, list) ->
+                    item(span = { GridItemSpan(maxLineSpan) }, key = "g$g") {
+                        Text(g.uppercase(), style = GroupStyle, color = if (g == group) cs.primary else cs.secondary,
+                            modifier = Modifier.padding(top = 10.dp, start = 4.dp))
+                    }
+                    items(list, key = { it.usfm }) { bk -> BookCell(bk, bk.usfm == current) { if (bk.chapters == 1) onPick(bk.usfm, 1) else book = bk } }
+                }
             }
         } else {
             Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { book = null }) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Libros") }
-                Text(b.name, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+                Text(b.name, style = MaterialTheme.typography.titleLarge, color = cs.primary)
+                Spacer(Modifier.width(8.dp))
+                Text((Bible.GROUP[b.usfm] ?: "").uppercase(), style = GroupStyle, color = cs.secondary)
             }
             LazyVerticalGrid(
-                columns = GridCells.Adaptive(56.dp),
+                columns = GridCells.Adaptive(58.dp),
                 contentPadding = PaddingValues(16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -322,11 +371,10 @@ private fun BookPicker(books: List<BookInfo>, current: String, onDismiss: () -> 
             ) {
                 items((1..b.chapters).toList()) { ch ->
                     Box(
-                        Modifier.aspectRatio(1f).clip(CircleShape)
-                            .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
-                            .clickable { onPick(b.usfm, ch) },
+                        Modifier.height(54.dp).clip(RoundedCornerShape(14.dp)).background(cs.surfaceContainerHigh)
+                            .border(1.dp, cs.outline, RoundedCornerShape(14.dp)).clickable { onPick(b.usfm, ch) },
                         contentAlignment = Alignment.Center
-                    ) { Text("$ch", fontWeight = FontWeight.Medium) }
+                    ) { Text("$ch", fontFamily = Garamond, fontSize = 20.sp, fontWeight = FontWeight.Medium) }
                 }
             }
         }
@@ -337,13 +385,18 @@ private fun BookPicker(books: List<BookInfo>, current: String, onDismiss: () -> 
 @Composable
 private fun BookCell(b: BookInfo, current: Boolean, onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme
-    Box(
-        Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(16.dp))
-            .background(if (current) cs.primaryContainer else cs.surfaceContainer)
-            .border(1.dp, cs.outline, RoundedCornerShape(16.dp))
-            .clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = 10.dp),
-        contentAlignment = Alignment.Center
-    ) { Text(b.name, maxLines = 2, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium) }
+    Column(
+        Modifier.height(64.dp).clip(RoundedCornerShape(14.dp))
+            .background(if (current) cs.primaryContainer else cs.surfaceContainerHigh)
+            .border(1.dp, if (current) cs.primary else cs.outline, RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick).padding(6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(Bible.ABBR[b.usfm] ?: b.usfm, fontFamily = Garamond, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = cs.primary)
+        Text(b.name, style = MaterialTheme.typography.labelSmall, maxLines = 1, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(), overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+    }
 }
 
 @Composable
@@ -390,6 +443,8 @@ private fun VerseSheet(
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 AssistChip(onClick = { editNote = true }, label = { Text(if (mark?.note.isNullOrBlank()) "Nota" else "Editar nota") },
                     leadingIcon = { Icon(Icons.Outlined.EditNote, null) })
+                AssistChip(onClick = { onDismiss(); state.listen(state.book, state.chapter, verse.verse) }, label = { Text("Escuchar desde aquí") },
+                    leadingIcon = { Icon(painterResource(io.github.invisibleting.logos.R.drawable.ic_n_headphones), null, Modifier.size(18.dp)) })
                 AssistChip(onClick = { copyText(context, "Versículo", plain) }, label = { Text("Copiar") },
                     leadingIcon = { Icon(Icons.Outlined.ContentCopy, null) })
                 AssistChip(onClick = { shareText(context, plain) }, label = { Text("Compartir") },

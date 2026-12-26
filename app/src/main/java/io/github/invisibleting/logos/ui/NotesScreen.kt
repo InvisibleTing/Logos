@@ -72,9 +72,9 @@ fun NotesScreen(state: AppState) {
         else -> rows
     }
 
-    Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Text("Subrayados y notas", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = 20.dp, top = 16.dp, bottom = 8.dp))
+    Column(Modifier.fillMaxSize()) {
+        ScreenHeader("Notas", "Subrayados y notas", state)
+        Spacer(Modifier.height(8.dp))
         Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("Todo", "Subrayados", "Notas").forEachIndexed { i, label ->
                 FilterChip(selected = filter == i, onClick = { filter = i }, label = { Text(label) })

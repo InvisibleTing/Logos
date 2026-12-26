@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -60,7 +61,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Tarjeta de sección: radio 20, borde de 1 dp, padding 20. */
+/** Tarjeta de sección de cristal: radio 20, padding 20 (Quetzal + cristal de Shorekeeper). */
 @Composable
 fun SectionCard(
     modifier: Modifier = Modifier,
@@ -68,21 +69,33 @@ fun SectionCard(
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val m = modifier.fillMaxWidth()
-    val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
-    val border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-    val shape = RoundedCornerShape(20.dp)
-    val inner: @Composable ColumnScope.() -> Unit = {
-        Column(Modifier.padding(20.dp)) {
-            if (title != null) {
-                Text(title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
-                Spacer(Modifier.height(10.dp))
-            }
-            content()
+    Column(
+        modifier.fillMaxWidth().glass()
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .padding(20.dp)
+    ) {
+        if (title != null) {
+            Text(title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+            Spacer(Modifier.height(10.dp))
         }
+        content()
     }
-    if (onClick != null) Card(onClick = onClick, modifier = m, shape = shape, colors = colors, border = border, content = inner)
-    else Card(modifier = m, shape = shape, colors = colors, border = border, content = inner)
+}
+
+/** Encabezado de cada pantalla: nombre en letra caligráfica, una etiqueta y el botón de día/noche. */
+@Composable
+fun ScreenHeader(title: String, strap: String, state: AppState, actions: @Composable () -> Unit = {}) {
+    Row(
+        Modifier.fillMaxWidth().statusBarsPadding().padding(start = 20.dp, end = 8.dp, top = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(strap.uppercase(), style = Type.Strap, color = MaterialTheme.colorScheme.secondary)
+            Text(title, style = Type.Page, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
+        }
+        actions()
+        DayNightButton(state)
+    }
 }
 
 @Composable

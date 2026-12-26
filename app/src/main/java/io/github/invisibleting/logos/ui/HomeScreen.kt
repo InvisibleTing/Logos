@@ -61,20 +61,12 @@ fun AppHeader(state: AppState) {
             painterResource(R.drawable.marca_logos), contentDescription = null,
             modifier = Modifier.size(width = 72.dp, height = 50.dp)
         )
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
-            Text(
-                "LOGOS", style = MaterialTheme.typography.headlineMedium.copy(letterSpacing = 3.sp),
-                color = MaterialTheme.colorScheme.primary
-            )
-            Text("Biblia y diccionario sin conexión", style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Logos", style = Type.Page, color = MaterialTheme.colorScheme.onBackground)
+            Text("BIBLIA Y DICCIONARIO", style = Type.Strap, color = MaterialTheme.colorScheme.secondary)
         }
-        val dark = MaterialTheme.colorScheme.background.luminanceIsDark()
-        IconButton(onClick = {
-            state.themeMode = if (dark) 1 else 2
-            Prefs.themeMode = state.themeMode
-        }) { Icon(if (dark) Icons.Outlined.LightMode else Icons.Outlined.DarkMode, "Día o noche") }
+        DayNightButton(state)
         IconButton(onClick = { state.showSettings = true }) { Icon(Icons.Outlined.Settings, "Ajustes") }
     }
 }
@@ -142,8 +134,11 @@ fun HomeScreen(state: AppState) {
                             modifier = Modifier.fillMaxWidth()
                         )
                         Spacer(Modifier.height(12.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                             Button(onClick = { state.openReader(dBook, dCh, dV) }) { Text("Leer capítulo") }
+                            IconButton(onClick = { state.listen(dBook, dCh, dV) }) {
+                                Icon(painterResource(R.drawable.ic_n_headphones), "Escuchar")
+                            }
                             IconButton(onClick = { copyText(context, "Versículo", "“${d.second}” ${d.first} (${state.version})") }) {
                                 Icon(Icons.Outlined.ContentCopy, "Copiar")
                             }
@@ -153,21 +148,57 @@ fun HomeScreen(state: AppState) {
                         }
                     }
                 }
-                SectionCard(title = "Continuar leyendo", onClick = { state.openReader(state.book, state.chapter) }) {
+                SectionCard(title = "Continuar") {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.AutoMirrored.Outlined.MenuBook, null, tint = MaterialTheme.colorScheme.secondary)
                         Spacer(Modifier.width(12.dp))
                         Text("${lastName.ifBlank { Bible.NAMES[state.book] ?: state.book }} ${state.chapter}",
-                            style = MaterialTheme.typography.titleMedium)
+                            style = MaterialTheme.typography.titleLarge)
                         Spacer(Modifier.weight(1f))
                         Text(state.version, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
+                    Spacer(Modifier.height(12.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = { state.openReader(state.book, state.chapter) }) { Text("Leer") }
+                        OutlinedButton(onClick = { state.listen() }) {
+                            Icon(painterResource(R.drawable.ic_n_headphones), null, Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Escuchar")
+                        }
+                    }
+                }
+                SectionCard(title = "Explorar la Biblia") {
+                    Text("ANTIGUO TESTAMENTO", style = GroupStyle, color = MaterialTheme.colorScheme.secondary)
+                    Spacer(Modifier.height(8.dp))
+                    GroupChips(state, Bible.GROUP.filterKeys { it !in Bible.NT }.values.distinct())
+                    Spacer(Modifier.height(14.dp))
+                    Text("NUEVO TESTAMENTO", style = GroupStyle, color = MaterialTheme.colorScheme.secondary)
+                    Spacer(Modifier.height(8.dp))
+                    GroupChips(state, Bible.GROUP.filterKeys { it in Bible.NT }.values.distinct())
                 }
                 OutlinedButton(onClick = importFlow.launch, modifier = Modifier.fillMaxWidth()) {
                     Text("Importar más versiones")
                 }
             }
             Spacer(Modifier.height(16.dp))
+        }
+    }
+}
+
+/** Grupos de libros (Pentateuco, Históricos…): abren el selector en ese grupo. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun GroupChips(state: AppState, groups: List<String>) {
+    androidx.compose.foundation.layout.FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        groups.forEach { g ->
+            val n = Bible.GROUP.count { it.value == g }
+            androidx.compose.material3.AssistChip(
+                onClick = { state.pickerGroup = g; state.tab = 1 },
+                label = { Text("$g · $n") }
+            )
         }
     }
 }
